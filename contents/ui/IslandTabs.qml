@@ -24,7 +24,8 @@ Item {
         { icon: sh.ic("isle-gauge"), label: sh.t("Sistem") },
         { icon: sh.ic("isle-shelf"), label: sh.t("Araçlar") },
         { icon: sh.ic("isle-weather"), label: sh.t("Hava") },
-        { icon: sh.ic("isle-football"), label: sh.t("Maç") }
+        { icon: sh.ic("isle-football"), label: sh.t("Maç") },
+        { icon: sh.ic("isle-sparkle-symbolic"), label: sh.t("Kotalar") }
     ]
 
     // Sürüklerken geçici sıra; yoksa ayardaki sıra
@@ -108,7 +109,7 @@ Item {
                     source: cell.modelData.icon
                     size: 16
                     tint: "white"
-                    opacity: cell.selected || cell.dragging ? 1 : (tabMa.containsMouse ? 0.9 : 0.55)
+                    opacity: cell.selected || cell.dragging ? 1 : (tabMa.containsMouse ? 0.9 : 0.75)
                 }
                 Text {
                     renderType: Text.CurveRendering

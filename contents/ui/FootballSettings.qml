@@ -37,7 +37,7 @@ Item {
                     renderType: Text.CurveRendering
                     font.family: "Inter"
                     text: sh.t("Favori takım")
-                    color: Qt.rgba(1, 1, 1, 0.55)
+                    color: Qt.rgba(1, 1, 1, 0.74)
                     font.pixelSize: 11
                 }
                 Text {
@@ -75,7 +75,7 @@ Item {
                     renderType: Text.CurveRendering
                     font.family: "Inter"
                     text: sh.t("Takım ara (ör. Galatasaray, Barcelona)")
-                    color: Qt.rgba(1, 1, 1, 0.4)
+                    color: Qt.rgba(1, 1, 1, 0.72)
                     font.pixelSize: 13
                 }
             }
@@ -121,7 +121,7 @@ Item {
             font.family: "Inter"
             wrapMode: Text.WordWrap
             text: sh.t("Seçtiğin takımın maçları, kadrosu ve puan durumu Maç sekmesinde görünür; Avrupa kupaları da dahil.")
-            color: Qt.rgba(1, 1, 1, 0.4)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.pixelSize: 11
         }
     }

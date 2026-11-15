@@ -4,6 +4,7 @@ Konum verilmezse IP adresinden yaklaşık konum bulunur (ipwho.is). Sonuç 30 dk
 ve yalnızca bellekte tutulur.
 """
 import json
+import os
 import threading
 import time
 import urllib.parse
@@ -90,6 +91,27 @@ def _get(url, timeout=8):
         return json.loads(r.read().decode())
 
 
+_CACHE = os.path.expanduser("~/.cache/dynamic-island/weather.json")
+
+
+def _save_cache(data):
+    try:
+        os.makedirs(os.path.dirname(_CACHE), exist_ok=True)
+        with open(_CACHE, "w") as f:
+            json.dump(data, f)
+    except OSError:
+        pass
+
+
+def _load_cache():
+    try:
+        with open(_CACHE) as f:
+            d = json.load(f)
+        return d if d.get("ok") else None
+    except (OSError, ValueError):
+        return None
+
+
 def _locate(wc):
     """(lat, lon, ad) döndürür; bulunamazsa None."""
     if wc.get("lat") is not None and wc.get("lon") is not None:
@@ -144,11 +166,20 @@ class Weather:
                 self._emit({"ok": False, "off": True})
             else:
                 try:
-                    self._emit(self._fetch(wc))
+                    data = self._fetch(wc)
+                    self._emit(data)
+                    _save_cache(data)
                 except Exception as e:
                     print("hava durumu alınamadı:", e, flush=True)
-                    self._emit({"ok": False, "error": str(e)})
+                    old = _load_cache()
+                    # sağlayıcı geçici olarak reddederse (429 vb.) son bilinen veri gösterilir
+                    self._emit({**old, "stale": True} if old else {"ok": False, "error": str(e)})
                     wait = 5 * 60
+                    if getattr(e, "code", None) == 429:
+                        try:
+                            wait = min(max(int(e.headers.get("Retry-After", wait)), wait), 3 * 3600)
+                        except (TypeError, ValueError):
+                            pass
             # ayar değişince hemen yenilenir
             self._wake.wait(wait)
             self._wake.clear()

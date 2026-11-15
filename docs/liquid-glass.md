@@ -13,7 +13,9 @@ rendered with JavaScript and could not be read, so the rules below come from the
 | Property | What Apple describes | Our version |
 |---|---|---|
 | **Lensing** | the defining property: the material *bends and concentrates* light instead of scattering it | refraction shader on a rounded-rectangle height field |
-| **Specular highlights** | lights in the scene produce highlights that follow the geometry and move with interaction | rim light, lit side + faint opposite side, direction follows the pointer |
+| **Specular highlights** | lights in the scene produce highlights that follow the geometry and move with interaction | sheen driven by the 3D normal's steepness (scales with the bezel, not a fixed px band) + a 1 px crisp line; lit side + faint opposite side, direction follows the pointer |
+| **Fresnel / edge definition** | edges catch the environment; glass stays legible on any backdrop | Schlick Fresnel reflecting a sky-to-surroundings gradient; a thin absorption line on the shadow side, stronger over light backdrops |
+| **Dispersion** | light splits slightly where the lens bends it most | per-channel displacement (`chroma`), visible only in the bezel where refraction is strong |
 | **Adaptive shadow** | shadow opacity rises over text and falls over plain light backgrounds | soft shadow whose strength follows the backdrop luminance |
 | **Tint** | not a flat fill: a range of tones mapped to the brightness of what is behind | tint mixed by backdrop luma, never an opaque colour |
 | **Light / dark adaptation** | small elements flip, large ones do not | small glass lifts or darkens with the backdrop, the island body keeps its character |
@@ -74,5 +76,4 @@ one shader covers every size and corner radius (`shaders/glass.frag`).
 
 - **Işığı izleyen cam:** imleç adanın üstündeyken kenar parıltısı ona döner; yakındaki kenar ve iç yüzey daha çok yanar (`pointer` uniform'u).
 - **Dokunma dalgası:** tıklayınca camın üstünde su halkası yayılır, arkadaki içeriği büker (`rippleA`/`rippleB`, iki halka dönüşümlü).
-- **Duvar kağıdı yansıması:** arka uç Plasma ayarından duvar kağıdını bulur (`wallpaper.py`); ada ekranın üst ortasında olduğundan, arkasındaki bölge camın içinde kırılır.
 - **Komut paleti (Alt+Boşluk):** gövde, arama kutusu ve seçili satır cam.

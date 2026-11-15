@@ -96,7 +96,8 @@ Item {
         { t: sh.t("Notlar"), k: "notes not", icon: sh.ic("isle-text"), tab: 7, sub: 3 },
         { t: sh.t("Hava durumu"), k: "weather hava durumu yagmur sicaklik forecast", icon: sh.ic("isle-weather"), tab: 8 },
         { t: sh.t("Maç"), k: "mac skor football soccer kadro fikstur futbol match lineup", icon: sh.ic("isle-football"), tab: 9 },
-        { t: sh.t("Ayarlar"), k: "settings ayarlar tercihler", icon: sh.ic("isle-settings"), tab: 10, suggest: true }
+        { t: sh.t("Kotalar"), k: "kotalar quotas claude code antigravity kullanim haklari", icon: sh.ic("isle-sparkle-symbolic"), tab: 10 },
+        { t: sh.t("Ayarlar"), k: "settings ayarlar tercihler", icon: sh.ic("isle-settings"), tab: 11, suggest: true }
     ]
 
     readonly property var results: {
@@ -242,7 +243,7 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             source: sh.ic("isle-search")
             size: 18
-            tint: Qt.rgba(1, 1, 1, 0.55)
+            tint: Qt.rgba(1, 1, 1, 0.72)
         }
         TextInput {
             id: input
@@ -278,7 +279,7 @@ Item {
                 visible: !input.text
                 anchors.verticalCenter: parent.verticalCenter
                 text: sh.t("Ara, hesapla ya da bir komut yaz…")
-                color: Qt.rgba(1, 1, 1, 0.35)
+                color: Qt.rgba(1, 1, 1, 0.62)
                 font: input.font
             }
         }
@@ -293,7 +294,7 @@ Item {
                 id: escText
                 anchors.centerIn: parent
                 text: "esc"
-                color: Qt.rgba(1, 1, 1, 0.45)
+                color: Qt.rgba(1, 1, 1, 0.62)
                 font.family: "Inter"
                 font.pixelSize: 11
                 font.weight: Font.Medium
@@ -395,7 +396,7 @@ Item {
                         visible: text !== ""
                         width: parent.width
                         text: row.modelData.subtitle || ""
-                        color: Qt.rgba(1, 1, 1, 0.45)
+                        color: Qt.rgba(1, 1, 1, 0.62)
                         font.family: "Inter"
                         font.pixelSize: 11
                         elide: Text.ElideMiddle

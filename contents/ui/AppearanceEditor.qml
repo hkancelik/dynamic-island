@@ -76,7 +76,7 @@ Item {
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 10
                         text: card.modelData.l
-                        color: card.sel ? "white" : "#8e8e93"
+                        color: card.sel ? "white" : "#c4c4ca"
                         font.pixelSize: 12
                         font.weight: Font.DemiBold
                     }
@@ -109,7 +109,7 @@ Item {
                     renderType: Text.CurveRendering
                     font.family: "Inter"
                     text: sh.accentFixed ? sh.t("Sabit renk") : sh.t("Otomatik · çalan şarkının kapağından")
-                    color: Qt.rgba(1, 1, 1, 0.55)
+                    color: Qt.rgba(1, 1, 1, 0.74)
                     font.pixelSize: 11
                 }
             }
@@ -133,7 +133,7 @@ Item {
                         text: "A"
                         color: "white"
                         font.family: "Inter"
-                        font.pixelSize: 10
+                        font.pixelSize: 11
                         font.weight: Font.Bold
                     }
                 }
@@ -186,7 +186,7 @@ Item {
                         : sh.material === "ambient" ? sh.t("Canlı albüm renkleri, müzikle nefes alan ışık")
                         : sh.material === "glass" ? sh.t("Sıvı cam: arkasındakini büken mercek, buzlu cam, özel parlama")
                         : sh.t("Düz siyah çentik")
-                    color: Qt.rgba(1, 1, 1, 0.55)
+                    color: Qt.rgba(1, 1, 1, 0.74)
                     font.pixelSize: 11
                     width: parent.width
                     elide: Text.ElideRight
@@ -215,7 +215,7 @@ Item {
                                 font.family: "Inter"
                                 anchors.centerIn: parent
                                 text: modelData.l
-                                color: parent.sel ? "white" : "#8e8e93"
+                                color: parent.sel ? "white" : "#c4c4ca"
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
                             }
@@ -262,7 +262,7 @@ Item {
                                 font.family: "Inter"
                                 anchors.centerIn: parent
                                 text: modelData.l
-                                color: parent.sel ? "white" : "#8e8e93"
+                                color: parent.sel ? "white" : "#c4c4ca"
                                 font.pixelSize: 12
                                 font.weight: Font.Medium
                             }

@@ -27,6 +27,7 @@ layout(std140, binding = 0) uniform buf {
     float chroma;       // renk ayrışması (0 = yok)
     float bodyAlpha;    // camın gövde saydamlığı (1 = opak)
     float adapt;        // 0..1 arka plana uyum (açık zeminde koyulaş, koyuda açıl)
+    float bodyCap;      // gövde iç yüzeyinin azami parlaklığı (luma); 1 = sınır yok. Yazı kontrastı tabanı
     vec4 pointer;       // xy: imleç (öğe içi px), z: şiddet 0..1, w: etki yarıçapı (px)
     vec4 rippleA;       // xy: dalga merkezi (px), z: ilerleme 0..1 (>=1: yok), w: genlik (px)
     vec4 rippleB;
@@ -113,7 +114,14 @@ void main() {
     // ton (düz dolgu değil: arka planın parlaklığına göre kayar)
     col = mix(col, tint.rgb * (0.55 + 0.9 * L), tint.a);
 
-    // özel parlama: kenarda ince şerit, ışığa dönük yan güçlü, karşı yan hafif
+    // okunaklılık tabanı: kenar bandından uzak iç yüzeyin parlaklığı bodyCap'i aşmaz (renk korunur).
+    // Üstündeki yazı imlecin nerede olduğundan bağımsız aynı kontrastı alır; parıltı kenarda kalır.
+    float bodyW = smoothstep(0.15, 0.85, t);
+    float Lc = luma(col);
+    float capL = mix(1.0, bodyCap, bodyW);
+    col *= min(1.0, capL / max(Lc, 1e-3));
+
+    // özel parlama: ışığa dönük yan güçlü, karşı yan hafif (ışık camın içinden geçip öbür kenardan çıkar)
     // imleç ışık kaynağı gibi davranır: kenar parıltısı ona döner, yakındaki kenar daha çok yanar
     float pdist = length(px - pointer.xy);
     float pl = pointer.z * exp(-(pdist * pdist) / (pointer.w * pointer.w));
@@ -121,19 +129,34 @@ void main() {
     vec2 ld = normalize(mix(normalize(lightDir), (length(toPtr) > 1.0) ? normalize(toPtr) : normalize(lightDir), pointer.z * 0.85));
     float lit = pow(max(dot(n, ld), 0.0), 1.4);
     float back = pow(max(dot(n, -ld), 0.0), 2.6) * 0.5;
-    float band = 1.0 - smoothstep(0.0, 2.4, d);
-    float spec = (lit + back) * band * rim * (1.0 + 2.6 * pl);
-    // kalın kenarda geniş, yumuşak bir Fresnel parıltısı
-    float fres = pow(1.0 - t, 3.0) * (0.04 + 0.10 * lit + 0.22 * pl) * rim;
-    col += vec3(spec + fres) * mix(vec3(1.0), tint.rgb + 0.35, 0.25);
+    // dikliğe bağlı parıltı: 3B normalin eğimi (1 - N.z) kenar profilini izler, böylece parıltının
+    // genişliği sabit piksel değil camın kenar genişliğiyle büyür; dışta 1 px'lik keskin çizgi tanımı verir
+    float steep = 1.0 - N.z;
+    float sheen = pow(steep, 2.5) * 0.8;
+    float line = 1.0 - smoothstep(0.0, 1.7, d);
+    float spec = (lit * 1.25 + back) * (sheen + line) * rim * (1.0 + 2.6 * pl);
+    // Fresnel (Schlick): sığ açıda cam ortamı yansıtır. Ortam: yukarısı aydınlık gök, aşağısı çevrenin
+    // biraz açılmış rengi (cam hiçbir kenarda gövdesinden kirli/gri görünmez)
+    float F = 0.04 + 0.96 * pow(1.0 - N.z, 5.0);
+    float sky = 0.5 - 0.5 * n.y;
+    vec3 env = mix(col + 0.06, vec3(1.0), sky * 0.75);
+    col = mix(col, env, F * rim * (0.45 + 0.9 * pl) * 0.6);
+    // gölge yanındaki iç kenarda ince koyu çizgi (soğurma): açık zeminde camın sınırı okunur kalır
+    float ring = smoothstep(0.6, 1.4, d) * (1.0 - smoothstep(1.4, 3.5, d));
+    col *= 1.0 - ring * (0.06 + 0.16 * smoothstep(0.35, 0.85, L)) * (0.4 + 0.6 * pow(max(dot(n, -ld), 0.0), 1.2)) * rim;
+    col += vec3(spec) * mix(vec3(1.0), tint.rgb + 0.35, 0.25);
 
     // imlecin altında yumuşak ışık lekesi ve dalga parıltısı
-    col += vec3(pl * 0.075 + ripLight * 0.10) * mix(vec3(1.0), tint.rgb + 0.35, 0.25);
+    // gövdedeki leke küçük ve sönük (0.075 → 0.022); asıl ışık kenarda (spec/fres). Gövdede ayrıca t ile söner
+    col += vec3(pl * 0.022 * (1.0 - 0.6 * bodyW) + ripLight * 0.10) * mix(vec3(1.0), tint.rgb + 0.35, 0.25);
 
     // basınca içeriden aydınlanma
     float gr = max(min(size.x, size.y) * 0.9, 24.0);
     float g = glowColor.a * exp(-dot(px - glowPos, px - glowPos) / (gr * gr));
     col += glowColor.rgb * g * 0.40;
+
+    // titreşim (dither): bulanık gradyanlarda 8 bitlik bantlaşmayı kırar
+    col += (fract(sin(dot(px, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
 
     float a = coverage * bodyAlpha;
     fragColor = vec4(clamp(col, 0.0, 1.0) * a, a) * qt_Opacity;

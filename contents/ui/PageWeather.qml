@@ -32,14 +32,14 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             width: 40; height: 40
             name: "weather-clouds"
-            opacity: 0.4
+            opacity: 0.6
         }
         Text {
             renderType: Text.CurveRendering
             font.family: "Inter"
             anchors.horizontalCenter: parent.horizontalCenter
             text: page.w.off ? sh.t("Hava durumu kapalı") : page.w.error ? sh.t("Hava durumu alınamadı") : sh.t("Yükleniyor…")
-            color: Qt.rgba(1, 1, 1, 0.6)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.pixelSize: 13
             font.weight: Font.DemiBold
         }
@@ -49,7 +49,7 @@ Item {
             font.family: "Inter"
             anchors.horizontalCenter: parent.horizontalCenter
             text: sh.t("Ayarlar → Genel → Hava durumu")
-            color: Qt.rgba(1, 1, 1, 0.4)
+            color: Qt.rgba(1, 1, 1, 0.62)
             font.pixelSize: 11
         }
     }
@@ -99,7 +99,7 @@ Item {
                 renderType: Text.CurveRendering
                 font.family: "Inter"
                 text: page.ok ? (page.w.place ? page.w.place + "  ·  " : "") + "↑" + page.w.hi + "° ↓" + page.w.lo + "°" : ""
-                color: Qt.rgba(1, 1, 1, 0.55)
+                color: Qt.rgba(1, 1, 1, 0.72)
                 font.pixelSize: 11
                 font.features: { "tnum": 1 }
                 elide: Text.ElideRight
@@ -114,7 +114,7 @@ Item {
             renderType: Text.CurveRendering
             font.family: "Inter"
             text: page.infoText
-            color: Qt.rgba(1, 1, 1, 0.55)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.pixelSize: 11
             font.features: { "tnum": 1 }
             elide: Text.ElideRight
@@ -179,7 +179,7 @@ Item {
                             font.family: "Inter"
                             text: sh.pct(modelData.pop)
                             color: page.rainColor
-                            font.pixelSize: 10
+                            font.pixelSize: 11
                             font.features: { "tnum": 1 }
                         }
                     }
@@ -248,7 +248,7 @@ Item {
                                 font.family: "Inter"
                                 text: sh.pct(dc.modelData.pop)
                                 color: page.rainColor
-                                font.pixelSize: 9
+                                font.pixelSize: 11
                                 font.weight: Font.DemiBold
                                 font.features: { "tnum": 1 }
                             }
@@ -269,7 +269,7 @@ Item {
                                 renderType: Text.CurveRendering
                                 font.family: "Inter"
                                 text: dc.modelData.lo + "°"
-                                color: Qt.rgba(1, 1, 1, 0.45)
+                                color: Qt.rgba(1, 1, 1, 0.62)
                                 font.pixelSize: 14
                                 font.features: { "tnum": 1 }
                             }

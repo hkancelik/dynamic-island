@@ -17,7 +17,7 @@ Item {
             anchors.centerIn: parent
             source: "audio-x-generic"
             size: Math.round(art.width * 0.5)
-            tint: "#8e8e93"
+            tint: "#c4c4ca"
         }
     }
 

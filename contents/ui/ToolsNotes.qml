@@ -90,7 +90,7 @@ Item {
                     y: 6
                     width: parent.width - 30 - 28
                     text: row.modelData.text
-                    color: row.modelData.done ? Qt.rgba(1, 1, 1, 0.45) : "white"
+                    color: row.modelData.done ? Qt.rgba(1, 1, 1, 0.62) : "white"
                     font.pixelSize: 13
                     font.strikeout: row.modelData.done
                     wrapMode: Text.Wrap
@@ -112,7 +112,7 @@ Item {
                     y: 4
                     width: 22; height: 22; iconSize: 10
                     icon: sh.ic("isle-close-symbolic")
-                    tint: Qt.rgba(1, 1, 1, 0.7)
+                    tint: Qt.rgba(1, 1, 1, 0.72)
                     onClicked: sh.send("note_del", row.modelData.id)
                 }
             }
@@ -124,7 +124,7 @@ Item {
             Layout.fillWidth: true
             Layout.preferredHeight: 28
             placeholderText: sh.t("Yeni anımsatıcı")
-            placeholderTextColor: Qt.rgba(1, 1, 1, 0.4)
+            placeholderTextColor: Qt.rgba(1, 1, 1, 0.62)
             color: "white"
             font.family: "Inter"
             font.pixelSize: 13
@@ -138,7 +138,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     source: sh.ic("isle-plus-symbolic")
                     size: 12
-                    tint: Qt.rgba(1, 1, 1, 0.5)
+                    tint: Qt.rgba(1, 1, 1, 0.72)
                 }
             }
             onAccepted: {
@@ -156,7 +156,7 @@ Item {
         visible: sh.notes.length === 0
         anchors.centerIn: parent
         text: sh.t("Anımsatıcı yok")
-        color: Qt.rgba(1, 1, 1, 0.55)
+        color: Qt.rgba(1, 1, 1, 0.72)
         font.pixelSize: 13
         font.weight: Font.DemiBold
     }

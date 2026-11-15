@@ -71,7 +71,7 @@ Item {
             font.family: "Inter"
             x: 12; y: 9
             text: card.title
-            color: Qt.rgba(1, 1, 1, 0.55)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.pixelSize: 11
             font.weight: Font.DemiBold
         }
@@ -94,7 +94,7 @@ Item {
             x: 12; y: 51
             width: parent.width - 20
             text: card.sub
-            color: Qt.rgba(1, 1, 1, 0.5)
+            color: Qt.rgba(1, 1, 1, 0.62)
             font.pixelSize: 11
             elide: Text.ElideRight
         }
@@ -192,7 +192,7 @@ Item {
                         text: page.bat.present && page.bat.time > 0
                               ? sh.t(page.bat.charging ? "%1 içinde dolar" : "%1 kaldı").arg(page.duration(page.bat.time))
                               : (page.ready ? sh.t("Açık kalma %1").arg(page.duration(page.st.uptime || 0)) : "")
-                        color: Qt.rgba(1, 1, 1, 0.5)
+                        color: Qt.rgba(1, 1, 1, 0.62)
                         font.pixelSize: 11
                     }
                 }
@@ -219,8 +219,8 @@ Item {
                             renderType: Text.CurveRendering
                             font.family: "Inter"
                             text: modelData.k
-                            color: Qt.rgba(1, 1, 1, 0.5)
-                            font.pixelSize: 10
+                            color: Qt.rgba(1, 1, 1, 0.62)
+                            font.pixelSize: 11
                         }
                     }
                 }
@@ -268,7 +268,7 @@ Item {
                     Layout.preferredWidth: 26; Layout.preferredHeight: 26
                     iconSize: 14
                     icon: sh.ic("isle-settings")
-                    tint: Qt.rgba(1, 1, 1, 0.6)
+                    tint: Qt.rgba(1, 1, 1, 0.72)
                     onClicked: sh.send("open_settings", "power")
                 }
             }

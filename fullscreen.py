@@ -32,7 +32,7 @@ function call(method, arg) {
 }
 function report() {
     var w = workspace.activeWindow;
-    call("SetFullscreen", !!(w && w.fullScreen));
+    call("SetFullscreen", !!(w && w.fullScreen && !w.desktopWindow && !workspace.showingDesktop));
 }
 function hook(w) {
     if (!w || hooked[w.internalId]) return;
@@ -42,6 +42,7 @@ function hook(w) {
 workspace.windowActivated.connect(function (w) { hook(w); report(); });
 workspace.windowAdded.connect(hook);
 workspace.windowRemoved.connect(report);
+if (workspace.showingDesktopChanged) workspace.showingDesktopChanged.connect(report);
 workspace.windowList().forEach(hook);
 report();
 %(shortcuts)s

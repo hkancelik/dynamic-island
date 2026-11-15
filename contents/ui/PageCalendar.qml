@@ -68,7 +68,7 @@ Item {
                         renderType: Text.CurveRendering
                         font.family: "Inter"
                         text: page.shown.getFullYear()
-                        color: Qt.rgba(1, 1, 1, 0.5)
+                        color: Qt.rgba(1, 1, 1, 0.62)
                         font.pixelSize: 12
                         font.weight: Font.DemiBold
                     }
@@ -101,8 +101,8 @@ Item {
                         width: 28
                         horizontalAlignment: Text.AlignHCenter
                         text: modelData
-                        color: Qt.rgba(1, 1, 1, 0.45)
-                        font.pixelSize: 10
+                        color: Qt.rgba(1, 1, 1, 0.62)
+                        font.pixelSize: 11
                         font.weight: Font.DemiBold
                     }
                 }
@@ -179,7 +179,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 30
                 placeholderText: sh.t("Etkinlik ekle · ör. Akşam yemeği 20:00")
-                placeholderTextColor: Qt.rgba(1, 1, 1, 0.4)
+                placeholderTextColor: Qt.rgba(1, 1, 1, 0.62)
                 color: "white"
                 font.family: "Inter"
                 font.pixelSize: 13
@@ -198,7 +198,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         source: sh.ic("isle-plus-symbolic")
                         size: 12
-                        tint: Qt.rgba(1, 1, 1, 0.5)
+                        tint: Qt.rgba(1, 1, 1, 0.72)
                     }
                 }
                 onAccepted: {
@@ -285,7 +285,7 @@ Item {
                         anchors.rightMargin: 10
                         anchors.verticalCenter: parent.verticalCenter
                         text: parent.whole ? sh.t("Tüm gün") : sh.clockOf(modelData.start)
-                        color: Qt.rgba(1, 1, 1, 0.65)
+                        color: Qt.rgba(1, 1, 1, 0.72)
                         font.pixelSize: 11
                         font.weight: Font.Medium
                         font.features: { "tnum": 1 }
@@ -306,7 +306,7 @@ Item {
         x: 196 + 22 + (parent.width - 196 - 22 - width) / 2
         y: (parent.height - height) / 2 + (sh.cal.writable ? 26 : 10)
         text: sh.t("Etkinlik yok")
-        color: Qt.rgba(1, 1, 1, 0.55)
+        color: Qt.rgba(1, 1, 1, 0.72)
         font.pixelSize: 13
         font.weight: Font.DemiBold
     }
@@ -323,7 +323,7 @@ Item {
             font.family: "Inter"
             width: parent.width
             text: sh.t("Takvim bağlı değil")
-            color: Qt.rgba(1, 1, 1, 0.55)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.pixelSize: 13
             font.weight: Font.DemiBold
         }
@@ -333,7 +333,7 @@ Item {
             width: parent.width
             wrapMode: Text.Wrap
             text: sh.t("Apple iCloud hesabını \"caldav\" alanına ya da bir iCal adresini \"calendars\" alanına ekle.")
-            color: Qt.rgba(1, 1, 1, 0.45)
+            color: Qt.rgba(1, 1, 1, 0.62)
             font.pixelSize: 12
         }
         Text {
@@ -362,7 +362,7 @@ Item {
         width: parent.width - x
         text: sh.cal.errors[0] || ""
         color: "#ff453a"
-        font.pixelSize: 10
+        font.pixelSize: 11
         elide: Text.ElideRight
     }
 }

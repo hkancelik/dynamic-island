@@ -23,14 +23,14 @@ Item {
             source: sh.ic("isle-music")
             size: 28
             tint: "white"
-            opacity: 0.35
+            opacity: 0.6
         }
         Text {
             renderType: Text.CurveRendering
             font.family: "Inter"
             anchors.horizontalCenter: parent.horizontalCenter
             text: sh.t("Çalan bir şey yok")
-            color: Qt.rgba(1, 1, 1, 0.55)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.pixelSize: 13
             font.weight: Font.DemiBold
         }
@@ -87,7 +87,7 @@ Item {
                         font.family: "Inter"
                         width: parent.width
                         text: page.media.artist || page.media.player || ""
-                        color: Qt.rgba(1, 1, 1, 0.55)
+                        color: Qt.rgba(1, 1, 1, 0.72)
                         font.pixelSize: 13
                         elide: Text.ElideRight
                     }
@@ -121,7 +121,7 @@ Item {
                     font.family: "Inter"
                     Layout.preferredWidth: 34
                     text: sh.fmt(sh.pos)
-                    color: Qt.rgba(1, 1, 1, 0.6)
+                    color: Qt.rgba(1, 1, 1, 0.72)
                     font.pixelSize: 12
                     font.weight: Font.Medium
                     font.features: { "tnum": 1 }
@@ -146,7 +146,7 @@ Item {
                     Layout.preferredWidth: 38
                     horizontalAlignment: Text.AlignRight
                     text: page.media.length > 0 ? "-" + sh.fmt(page.media.length - sh.pos) : ""
-                    color: Qt.rgba(1, 1, 1, 0.6)
+                    color: Qt.rgba(1, 1, 1, 0.72)
                     font.pixelSize: 12
                     font.weight: Font.Medium
                     font.features: { "tnum": 1 }

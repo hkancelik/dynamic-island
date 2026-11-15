@@ -33,7 +33,7 @@ Item {
             x: 14
             anchors.verticalCenter: parent.verticalCenter
             text: st.label
-            color: Qt.rgba(1, 1, 1, 0.55)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.pixelSize: 13
             font.weight: Font.Medium
         }
@@ -128,7 +128,7 @@ Item {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: page.idle ? sh.t("Odak") : (page.f.phase === "break" ? sh.t("Mola") : sh.t("Odak"))
                           + (!page.idle && !page.f.running ? sh.t(" · duraklatıldı") : "")
-                    color: page.idle ? Qt.rgba(1, 1, 1, 0.55) : sh.focusColor
+                    color: page.idle ? Qt.rgba(1, 1, 1, 0.72) : sh.focusColor
                     font.pixelSize: 12
                     font.weight: Font.Medium
                 }
@@ -157,7 +157,7 @@ Item {
                 font.family: "Inter"
                 x: 14
                 text: page.f.round > 0 ? sh.t("%1 odak tamamlandı").arg(page.f.round) : sh.t("Odakta Rahatsız Etme açılır")
-                color: Qt.rgba(1, 1, 1, 0.45)
+                color: Qt.rgba(1, 1, 1, 0.62)
                 font.pixelSize: 11
             }
         }

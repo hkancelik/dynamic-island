@@ -19,7 +19,7 @@ Item {
     readonly property color accent: team.color ? team.color : "#d11317"
     readonly property color winColor: "#30d158"
     readonly property color lossColor: "#ff453a"
-    readonly property color drawColor: "#8e8e93"
+    readonly property color drawColor: "#c4c4ca"
 
     property int section: 0
     readonly property var names: [sh.t("Maç"), sh.t("Kadro"), sh.t("Fikstür"), sh.t("Puan")]
@@ -57,14 +57,14 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             size: 40
             source: sh.ic("isle-football")
-            tint: Qt.rgba(1, 1, 1, 0.4)
+            tint: Qt.rgba(1, 1, 1, 0.72)
         }
         Text {
             renderType: Text.CurveRendering
             font.family: "Inter"
             anchors.horizontalCenter: parent.horizontalCenter
             text: page.f.off ? sh.t("Maç takibi kapalı") : page.f.error ? sh.t("Maç verisi alınamadı") : sh.t("Yükleniyor…")
-            color: Qt.rgba(1, 1, 1, 0.6)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.pixelSize: 13
             font.weight: Font.DemiBold
         }
@@ -74,7 +74,7 @@ Item {
             font.family: "Inter"
             anchors.horizontalCenter: parent.horizontalCenter
             text: sh.t("Ayarlar → Genel → Maç takibi")
-            color: Qt.rgba(1, 1, 1, 0.4)
+            color: Qt.rgba(1, 1, 1, 0.62)
             font.pixelSize: 11
         }
     }
@@ -115,7 +115,7 @@ Item {
                             font.family: "Inter"
                             anchors.centerIn: parent
                             text: modelData
-                            color: page.section === index ? "white" : Qt.rgba(1, 1, 1, 0.55)
+                            color: page.section === index ? "white" : Qt.rgba(1, 1, 1, 0.72)
                             font.pixelSize: 12
                             font.weight: Font.DemiBold
                         }
@@ -141,7 +141,7 @@ Item {
                     renderType: Text.CurveRendering
                     font.family: "Inter"
                     text: sh.t("Yaklaşan maç yok")
-                    color: Qt.rgba(1, 1, 1, 0.5)
+                    color: Qt.rgba(1, 1, 1, 0.62)
                     font.pixelSize: 13
                 }
                 RowLayout {
@@ -212,7 +212,7 @@ Item {
                                     if (m.state === "post") return sh.t("Maç sona erdi")
                                     return page.countdown(m.date)
                                 }
-                                color: page.fmatch && page.fmatch.state === "in" ? page.winColor : Qt.rgba(1, 1, 1, 0.7)
+                                color: page.fmatch && page.fmatch.state === "in" ? page.winColor : Qt.rgba(1, 1, 1, 0.72)
                                 font.pixelSize: 12
                                 font.weight: Font.DemiBold
                             }
@@ -221,7 +221,7 @@ Item {
                                 renderType: Text.CurveRendering
                                 font.family: "Inter"
                                 text: page.fmatch ? page.fmatch.leagueName : ""
-                                color: Qt.rgba(1, 1, 1, 0.5)
+                                color: Qt.rgba(1, 1, 1, 0.62)
                                 font.pixelSize: 11
                             }
                             Text {
@@ -229,7 +229,7 @@ Item {
                                 renderType: Text.CurveRendering
                                 font.family: "Inter"
                                 text: page.fmatch && page.fmatch.state === "pre" ? page.dateText(page.fmatch.date) : ""
-                                color: Qt.rgba(1, 1, 1, 0.5)
+                                color: Qt.rgba(1, 1, 1, 0.62)
                                 font.pixelSize: 11
                             }
                         }
@@ -243,8 +243,8 @@ Item {
                             renderType: Text.CurveRendering
                             font.family: "Inter"
                             text: (page.f.goals || []).map(function (g) { return g.text + " " + g.min }).join("  ·  ")
-                            color: Qt.rgba(1, 1, 1, 0.55)
-                            font.pixelSize: 10
+                            color: Qt.rgba(1, 1, 1, 0.72)
+                            font.pixelSize: 11
                             elide: Text.ElideRight
                         }
                         Text {
@@ -254,8 +254,8 @@ Item {
                             renderType: Text.CurveRendering
                             font.family: "Inter"
                             text: page.fmatch ? page.fmatch.venue : ""
-                            color: Qt.rgba(1, 1, 1, 0.4)
-                            font.pixelSize: 10
+                            color: Qt.rgba(1, 1, 1, 0.62)
+                            font.pixelSize: 11
                         }
                     }
                 }
@@ -283,7 +283,7 @@ Item {
                         renderType: Text.CurveRendering
                         font.family: "Inter"
                         text: sh.t("Kadro henüz açıklanmadı")
-                        color: Qt.rgba(1, 1, 1, 0.6)
+                        color: Qt.rgba(1, 1, 1, 0.72)
                         font.pixelSize: 13
                         font.weight: Font.DemiBold
                     }
@@ -292,7 +292,7 @@ Item {
                         renderType: Text.CurveRendering
                         font.family: "Inter"
                         text: sh.t("Genellikle maçtan yaklaşık 1 saat önce burada görünür")
-                        color: Qt.rgba(1, 1, 1, 0.4)
+                        color: Qt.rgba(1, 1, 1, 0.62)
                         font.pixelSize: 11
                     }
                 }
@@ -341,7 +341,7 @@ Item {
                                         required property int index
                                         readonly property int count: parent.modelData.length
                                         width: parent.width
-                                        height: 30
+                                        height: 32
                                         y: Math.max(2, Math.min(pitch.height - height - 2, (pitch.height / count) * (index + 0.5) - 16))
                                         Rectangle {
                                             id: dot
@@ -355,7 +355,7 @@ Item {
                                                 font.family: "Inter"
                                                 text: modelData.n
                                                 color: "#111"
-                                                font.pixelSize: 9
+                                                font.pixelSize: 10
                                                 font.weight: Font.Bold
                                                 font.features: { "tnum": 1 }
                                             }
@@ -370,7 +370,7 @@ Item {
                                             font.family: "Inter"
                                             text: modelData.name
                                             color: "white"
-                                            font.pixelSize: 9
+                                            font.pixelSize: 11
                                             elide: Text.ElideRight
                                         }
                                     }
@@ -407,8 +407,8 @@ Item {
                             renderType: Text.CurveRendering
                             font.family: "Inter"
                             text: sh.t("Yedekler")
-                            color: Qt.rgba(1, 1, 1, 0.45)
-                            font.pixelSize: 10
+                            color: Qt.rgba(1, 1, 1, 0.62)
+                            font.pixelSize: 11
                         }
                         Text {
                             Layout.fillWidth: true
@@ -417,8 +417,8 @@ Item {
                             font.family: "Inter"
                             wrapMode: Text.WordWrap
                             text: parent.parent.parent.ln ? parent.parent.parent.ln.subs.map(function (p) { return p.n + " " + p.name }).join("\n") : ""
-                            color: Qt.rgba(1, 1, 1, 0.7)
-                            font.pixelSize: 9
+                            color: Qt.rgba(1, 1, 1, 0.72)
+                            font.pixelSize: 11
                             lineHeight: 1.05
                             elide: Text.ElideRight
                             maximumLineCount: 9
@@ -469,7 +469,7 @@ Item {
                             renderType: Text.CurveRendering
                             font.family: "Inter"
                             text: modelData.title
-                            color: Qt.rgba(1, 1, 1, 0.55)
+                            color: Qt.rgba(1, 1, 1, 0.72)
                             font.pixelSize: 11
                             font.weight: Font.DemiBold
                         }
@@ -513,9 +513,9 @@ Item {
                                             }
                                             // ev sahibi / deplasman
                                             Rectangle {
-                                                Layout.preferredWidth: venueText.implicitWidth + 8
-                                                Layout.preferredHeight: 13
-                                                radius: 6.5
+                                                Layout.preferredWidth: venueText.implicitWidth + 10
+                                                Layout.preferredHeight: 16
+                                                radius: 8
                                                 color: modelData.us === "home" ? Qt.rgba(1, 1, 1, 0.16) : "transparent"
                                                 border.width: modelData.us === "home" ? 0 : 1
                                                 border.color: Qt.rgba(1, 1, 1, 0.22)
@@ -525,8 +525,8 @@ Item {
                                                     renderType: Text.CurveRendering
                                                     font.family: "Inter"
                                                     text: modelData.us === "home" ? sh.t("Ev") : sh.t("Dep")
-                                                    color: Qt.rgba(1, 1, 1, 0.7)
-                                                    font.pixelSize: 8
+                                                    color: Qt.rgba(1, 1, 1, 0.72)
+                                                    font.pixelSize: 10
                                                     font.weight: Font.DemiBold
                                                 }
                                             }
@@ -536,8 +536,8 @@ Item {
                                             renderType: Text.CurveRendering
                                             font.family: "Inter"
                                             text: modelData.leagueName + (modelData.state === "pre" ? "  ·  " + page.dateText(modelData.date) : "")
-                                            color: Qt.rgba(1, 1, 1, 0.5)
-                                            font.pixelSize: 10
+                                            color: Qt.rgba(1, 1, 1, 0.62)
+                                            font.pixelSize: 11
                                             elide: Text.ElideRight
                                         }
                                     }
@@ -601,7 +601,7 @@ Item {
                     renderType: Text.CurveRendering
                     font.family: "Inter"
                     text: sh.t("Puan durumu yok")
-                    color: Qt.rgba(1, 1, 1, 0.5)
+                    color: Qt.rgba(1, 1, 1, 0.62)
                     font.pixelSize: 13
                 }
                 // yarışma seçici (lig, Şampiyonlar Ligi…)
@@ -623,8 +623,8 @@ Item {
                                 renderType: Text.CurveRendering
                                 font.family: "Inter"
                                 text: modelData.name
-                                color: page.tableIx === index ? "white" : Qt.rgba(1, 1, 1, 0.6)
-                                font.pixelSize: 10
+                                color: page.tableIx === index ? "white" : Qt.rgba(1, 1, 1, 0.72)
+                                font.pixelSize: 11
                                 font.weight: Font.DemiBold
                             }
                             MouseArea { anchors.fill: parent; onClicked: page.tableIx = index }
@@ -677,7 +677,7 @@ Item {
                                 renderType: Text.CurveRendering
                                 font.family: "Inter"
                                 text: row.modelData.rank
-                                color: Qt.rgba(1, 1, 1, 0.55)
+                                color: Qt.rgba(1, 1, 1, 0.72)
                                 font.pixelSize: 11
                                 font.features: { "tnum": 1 }
                             }
@@ -704,7 +704,7 @@ Item {
                                 renderType: Text.CurveRendering
                                 font.family: "Inter"
                                 text: row.modelData.p
-                                color: Qt.rgba(1, 1, 1, 0.6)
+                                color: Qt.rgba(1, 1, 1, 0.72)
                                 font.pixelSize: 11
                                 font.features: { "tnum": 1 }
                             }
@@ -714,7 +714,7 @@ Item {
                                 renderType: Text.CurveRendering
                                 font.family: "Inter"
                                 text: (row.modelData.gd > 0 ? "+" : "") + row.modelData.gd
-                                color: row.modelData.gd > 0 ? page.winColor : row.modelData.gd < 0 ? page.lossColor : Qt.rgba(1, 1, 1, 0.6)
+                                color: row.modelData.gd > 0 ? page.winColor : row.modelData.gd < 0 ? page.lossColor : Qt.rgba(1, 1, 1, 0.72)
                                 font.pixelSize: 11
                                 font.features: { "tnum": 1 }
                             }
@@ -755,15 +755,15 @@ Item {
                             return r.name + "  ·  " + sh.t("%1 G  %2 B  %3 M").arg(r.w).arg(r.d).arg(r.l)
                                 + (r.zoneName ? "  ·  " + r.zoneName : "")
                         }
-                        color: Qt.rgba(1, 1, 1, 0.65)
-                        font.pixelSize: 10
+                        color: Qt.rgba(1, 1, 1, 0.72)
+                        font.pixelSize: 11
                     }
                     Text {
                         renderType: Text.CurveRendering
                         font.family: "Inter"
                         text: sh.t("O") + "   " + sh.t("AV") + "   " + sh.t("P")
-                        color: Qt.rgba(1, 1, 1, 0.4)
-                        font.pixelSize: 9
+                        color: Qt.rgba(1, 1, 1, 0.62)
+                        font.pixelSize: 11
                     }
                 }
             }

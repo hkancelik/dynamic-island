@@ -34,7 +34,7 @@ except ImportError:   # tek başına kopyalanmışsa
         return s
 
 URL = os.environ.get("ISLAND_URL", "http://127.0.0.1:47615")
-TABS = ["music", "notifications", "focus", "calendar", "controls", "apps", "system", "tools", "weather", "football", "settings"]
+TABS = ["music", "notifications", "focus", "calendar", "controls", "apps", "system", "tools", "weather", "football", "quotas", "settings"]
 
 
 class NotRunning(Exception):

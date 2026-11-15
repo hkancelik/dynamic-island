@@ -53,7 +53,7 @@ Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 28
                 placeholderText: sh.clip.length > 0 ? sh.t("%1 öğede ara ya da hesapla").arg(sh.clip.length) : sh.t("Ara ya da hesapla (2*(3+4))")
-                placeholderTextColor: Qt.rgba(1, 1, 1, 0.4)
+                placeholderTextColor: Qt.rgba(1, 1, 1, 0.62)
                 color: "white"
                 font.family: "Inter"
                 font.pixelSize: 13
@@ -75,7 +75,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         source: sh.ic("isle-search")
                         size: 13
-                        tint: Qt.rgba(1, 1, 1, 0.5)
+                        tint: Qt.rgba(1, 1, 1, 0.72)
                     }
                 }
             }
@@ -131,7 +131,7 @@ Item {
                 anchors.right: parent.right; anchors.rightMargin: 12
                 anchors.verticalCenter: parent.verticalCenter
                 text: "kopyala"
-                color: Qt.rgba(1, 1, 1, 0.5)
+                color: Qt.rgba(1, 1, 1, 0.62)
                 font.pixelSize: 11
             }
             MouseArea { id: calcMa; anchors.fill: parent; hoverEnabled: true; onClicked: page.copyCalc() }
@@ -162,7 +162,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     source: sh.ic(row.modelData.link ? "isle-link" : "isle-text")
                     size: 14
-                    tint: row.modelData.pinned ? "#ff9f0a" : Qt.rgba(1, 1, 1, 0.5)
+                    tint: row.modelData.pinned ? "#ff9f0a" : Qt.rgba(1, 1, 1, 0.72)
                 }
                 Text {
                     renderType: Text.CurveRendering
@@ -182,7 +182,7 @@ Item {
                     anchors.right: parent.right; anchors.rightMargin: 12
                     anchors.verticalCenter: parent.verticalCenter
                     text: page.ago(row.modelData.ts)
-                    color: Qt.rgba(1, 1, 1, 0.4)
+                    color: Qt.rgba(1, 1, 1, 0.62)
                     font.pixelSize: 11
                 }
                 MouseArea {
@@ -199,14 +199,14 @@ Item {
                         visible: hov.hovered || row.modelData.pinned
                         width: 24; height: 24; iconSize: 13
                         icon: sh.ic(row.modelData.pinned ? "isle-pin-fill" : "isle-pin")
-                        tint: row.modelData.pinned ? "#ff9f0a" : Qt.rgba(1, 1, 1, 0.7)
+                        tint: row.modelData.pinned ? "#ff9f0a" : Qt.rgba(1, 1, 1, 0.72)
                         onClicked: sh.send("clip_pin", row.modelData.id)
                     }
                     CtlButton {
                         visible: hov.hovered
                         width: 24; height: 24; iconSize: 10
                         icon: sh.ic("isle-close-symbolic")
-                        tint: Qt.rgba(1, 1, 1, 0.7)
+                        tint: Qt.rgba(1, 1, 1, 0.72)
                         onClicked: sh.send("clip_del", row.modelData.id)
                     }
                 }
@@ -238,7 +238,7 @@ Item {
         text: !sh.clipOn ? sh.t("Pano geçmişi bu oturumda kullanılamıyor")
             : sh.clip.length === 0 ? sh.t("Kopyaladıkların burada görünür")
             : sh.t("Sonuç yok")
-        color: Qt.rgba(1, 1, 1, 0.55)
+        color: Qt.rgba(1, 1, 1, 0.72)
         font.pixelSize: 13
         font.weight: Font.DemiBold
     }

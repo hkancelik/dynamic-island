@@ -161,5 +161,16 @@ var dict = {
     "Yedekler": "Substitutes", "Rakip kadro": "Opponent lineup", "Sıradaki maçlar": "Next matches",
     "Son sonuçlar": "Recent results", "Takip edilen: %1": "Following: %1",
     "Takım ara (ör. Galatasaray, Barcelona)": "Search a team (e.g. Galatasaray, Barcelona)",
-    "Pil azaldı": "Battery low", "Şarj aletini tak": "Plug in the charger", "Şarj aleti bağlı": "Charger connected"
+    "Pil azaldı": "Battery low", "Şarj aletini tak": "Plug in the charger", "Şarj aleti bağlı": "Charger connected",
+    // Kotalar
+    "Kotalar": "Quotas", "Yapay zekâ kotaları": "AI quotas",
+    "Claude Code ve Antigravity kullanım hakları": "Claude Code and Antigravity usage limits",
+    "Kotalar kapalı": "Quotas are off", "Kota verisi alınamadı": "Couldn't load quota data",
+    "Ayarlar → Genel → Yapay zekâ kotaları": "Settings → General → AI quotas",
+    "5s Oturum": "5h Session", "5 Saatlik Dönem": "5-Hour Window",
+    "kalan %1": "%1 left", "Haftalık Kota": "Weekly Quota", "7 Günlük Havuz": "7-Day Pool",
+    "%1 / %2 istek": "%1 / %2 requests", "Hazır": "Ready", "Kotalar yenilendi": "Quotas refreshed",
+    "Yenile": "Refresh",
+    "Haftalık kota dolmak üzere": "Weekly quota almost full",
+    "5 saatlik dönem kotası azalıyor": "5-hour session quota running low"
 }

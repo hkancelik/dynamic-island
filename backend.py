@@ -46,7 +46,7 @@ import privacy  # noqa: E402
 import phone as phone_mod  # noqa: E402
 import weather as weather_mod  # noqa: E402
 import football as football_mod  # noqa: E402
-import wallpaper as wallpaper_mod  # noqa: E402
+import quotas as quotas_mod  # noqa: E402
 from alerts import Alerts  # noqa: E402
 from agents import Agents  # noqa: E402
 import controls  # noqa: E402
@@ -104,8 +104,8 @@ class State:
             "docNew": {"seq": 0, "id": 0},
             "weather": {"ok": False},
             "football": {"ok": False},
-            "wallpaper": "",
             "footballSearch": {"q": "", "items": [], "seq": 0},
+            "quotas": {"ok": False},
             "phone": {"present": False, "devices": []},
             "rec": {"state": "idle", "since": 0, "error": "", "last": ""},
             "panelReq": 0,
@@ -423,6 +423,8 @@ def apply_switch(key, value):
         football.refresh()
         if not value:
             live.end("football")
+    elif key == "quotas_enabled" and quotas:
+        quotas.refresh()
     elif key == "phone":
         set_phone(bool(value))
     publish_settings()
@@ -507,12 +509,7 @@ def slow_poller():
     last_cal = 0
     last_ctl = 0
     first_net = True
-    last_wall = None
     while True:
-        wm = wallpaper_mod.mtime()
-        if wm != last_wall:
-            last_wall = wm
-            state.update("wallpaper", wallpaper_mod.current())
         state.update("battery", sysinfo.battery_info())
         prev_net = state.data["wifi"]
         net = read_network_stable()
@@ -539,6 +536,8 @@ def slow_poller():
                 weather.refresh()
             if football:
                 football.refresh()
+            if quotas:
+                quotas.refresh()
         if changed or time.time() - last_cal > 600:
             last_cal = time.time()
             try:
@@ -736,6 +735,7 @@ focus_timer = None
 lyrics = None
 weather = None
 football = None
+quotas = None
 phone = None
 agents = Agents(lambda v: state.update("agents", v))
 snd = sounds_mod.Sounds(lambda: bool(cfg.get("sounds", False)), lambda: cfg.get("sound_volume", 0.45))
@@ -812,6 +812,8 @@ def execute(cmd, arg):
         threading.Thread(target=_search, daemon=True).start()
     elif cmd == "football_refresh" and football:
         football.refresh()
+    elif cmd == "quotas_refresh" and quotas:
+        quotas.refresh()
     elif cmd == "phone_ring" and phone:
         bg(lambda: phone.ring(str(arg)))
     elif cmd == "claude_hooks":
@@ -1051,6 +1053,8 @@ class Handler(BaseHTTPRequestHandler):
                 out = {}
             elif what == "done":
                 agents.done(msg)
+                if quotas:
+                    quotas.refresh()
                 out = {}
             else:
                 return self.reply(404)
@@ -1114,7 +1118,7 @@ def main():
     except Exception as e:
         print("Gece Işığı denetimi yok:", e, flush=True)
     refresh_audio()
-    global store, stats, clip, recorder, focus_timer, lyrics, weather, football
+    global store, stats, clip, recorder, focus_timer, lyrics, weather, football, quotas
     lyrics = lyrics_mod.Lyrics(lambda v: state.update("lyrics", v))
     privacy.Privacy(lambda v: state.update("privacy", v))
     weather = weather_mod.Weather(
@@ -1124,6 +1128,10 @@ def main():
         lambda v: state.update("football", v),
         lambda: {**cfg.get("football", {}), "enabled": cfg.get("football_enabled", True)},
         on_football)
+    quotas = quotas_mod.Quotas(
+        lambda v: state.update("quotas", v),
+        lambda: {**cfg.get("quotas", {}), "enabled": cfg.get("quotas_enabled", True)},
+        emit_alert)
     if cfg.get("phone", True):
         set_phone(True)
     Alerts(emit_alert)

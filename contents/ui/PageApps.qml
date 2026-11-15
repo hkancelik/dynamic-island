@@ -89,7 +89,7 @@ Item {
                 renderType: Text.CurveRendering
                 font.family: "Inter"
                 text: sh.t("Çalışan uygulama yok")
-                color: Qt.rgba(1, 1, 1, 0.45)
+                color: Qt.rgba(1, 1, 1, 0.62)
                 font.pixelSize: 12
             }
 

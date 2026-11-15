@@ -23,7 +23,7 @@ Item {
                 renderType: Text.CurveRendering
                 font.family: "Inter"
                 text: sh.t("Bildirimler")
-                color: Qt.rgba(1, 1, 1, 0.6)
+                color: Qt.rgba(1, 1, 1, 0.72)
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
             }
@@ -114,7 +114,7 @@ Item {
                         font.family: "Inter"
                         width: parent.width - t1.width - 8
                         text: (model.body || "").replace(/\s+/g, " ")
-                        color: Qt.rgba(1, 1, 1, 0.55)
+                        color: Qt.rgba(1, 1, 1, 0.72)
                         font.pixelSize: 13
                         elide: Text.ElideRight
                     }
@@ -132,7 +132,7 @@ Item {
                         anchors.right: parent.right
                         anchors.verticalCenter: parent.verticalCenter
                         text: sh.ago(model.ts)
-                        color: Qt.rgba(1, 1, 1, 0.45)
+                        color: Qt.rgba(1, 1, 1, 0.62)
                         font.pixelSize: 12
                     }
                 }
@@ -187,14 +187,14 @@ Item {
             source: sh.ic("isle-bell")
             size: 26
             tint: "white"
-            opacity: 0.35
+            opacity: 0.6
         }
         Text {
             renderType: Text.CurveRendering
             font.family: "Inter"
             anchors.horizontalCenter: parent.horizontalCenter
             text: sh.ui.dnd ? sh.t("Rahatsız Etme açık") : sh.t("Bildirim yok")
-            color: Qt.rgba(1, 1, 1, 0.55)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.pixelSize: 13
             font.weight: Font.DemiBold
         }

@@ -69,7 +69,7 @@ Item {
             anchors.centerIn: parent
             renderType: Text.CurveRendering
             text: sh.t("Dosya bulunamadı")
-            color: Qt.rgba(1, 1, 1, 0.55)
+            color: Qt.rgba(1, 1, 1, 0.72)
             font.family: "Inter"
             font.pixelSize: 13
         }
@@ -176,7 +176,7 @@ Item {
                     visible: text !== ""
                     width: parent.width
                     text: ql.kind === "audio" ? [ql.d.artist, ql.d.album].filter(function (x) { return !!x }).join(" · ") : ""
-                    color: Qt.rgba(1, 1, 1, 0.55)
+                    color: Qt.rgba(1, 1, 1, 0.72)
                     font.family: "Inter"
                     font.pixelSize: 13
                     elide: Text.ElideRight
@@ -226,7 +226,7 @@ Item {
                 renderType: Text.CurveRendering
                 width: parent.width
                 text: ql.d.error ? "" : ql.metaLine()
-                color: Qt.rgba(1, 1, 1, 0.5)
+                color: Qt.rgba(1, 1, 1, 0.62)
                 font.family: "Inter"
                 font.pixelSize: 11
                 elide: Text.ElideRight

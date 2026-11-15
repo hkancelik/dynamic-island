@@ -29,9 +29,10 @@ ShaderEffect {
     property real tintAmount: 0.0
     property real bodyOpacity: 1.0              // 1: opak (iç öğeler), <1: ada gövdesi (altı bulanık masaüstü)
     property real adaptAmount: 1.0
+    property real bodyCapAmount: thin ? 0.30 : 1.0   // iç yüzey azami luma (yazı kontrastı); 1 = sınırsız
     property real saturationAmount: 1.25
     property real liftAmount: 0.05
-    property real chromaAmount: 0.025
+    property real chromaAmount: 0.06
     property real iorValue: 1.5
     property real bezelPx: Math.max(3, Math.min(Math.min(width, height) * 0.34, 18))
     property real thicknessPx: bezelPx * (thin ? 0.55 : 1.15)
@@ -90,6 +91,7 @@ ShaderEffect {
     readonly property real chroma: chromaAmount
     readonly property real bodyAlpha: bodyOpacity
     readonly property real adapt: adaptAmount
+    readonly property real bodyCap: bodyCapAmount
 
     // sampler'lar: adlar glass.frag'daki `backdrop` ve `backdropBlur` ile eşleşir
     property variant backdrop: glassLayer ? glassLayer.sharp : null

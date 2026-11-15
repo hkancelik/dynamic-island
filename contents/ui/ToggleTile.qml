@@ -31,7 +31,7 @@ GlassCard {
             anchors.centerIn: parent
             source: t.icon
             size: 14
-            tint: t.active ? "white" : "#aeaeb2"
+            tint: t.active ? "white" : "#c4c4ca"
         }
     }
     Text {
@@ -51,7 +51,7 @@ GlassCard {
         x: 11; y: parent.height - 18
         width: parent.width - 18
         text: t.subtitle
-        color: Qt.rgba(1, 1, 1, 0.55)
+        color: Qt.rgba(1, 1, 1, 0.72)
         font.pixelSize: 11
         elide: Text.ElideRight
     }

@@ -8,9 +8,9 @@ Item {
     property var sh
 
     readonly property var icons: [sh.ic("isle-music"), sh.ic("isle-bell"), sh.ic("isle-timer"), sh.ic("isle-calendar"),
-                                  sh.ic("isle-sun-symbolic"), "view-app-grid-symbolic", sh.ic("isle-gauge"), sh.ic("isle-shelf"), sh.ic("isle-weather"), sh.ic("isle-football")]
+                                  sh.ic("isle-sun-symbolic"), "view-app-grid-symbolic", sh.ic("isle-gauge"), sh.ic("isle-shelf"), sh.ic("isle-weather"), sh.ic("isle-football"), sh.ic("isle-sparkle-symbolic")]
     readonly property var labels: [sh.t("Müzik"), sh.t("Bildirim"), sh.t("Odak"), sh.t("Takvim"),
-                                   sh.t("Kontrol"), sh.t("Uygulama"), sh.t("Sistem"), sh.t("Araçlar"), sh.t("Hava"), sh.t("Maç")]
+                                   sh.t("Kontrol"), sh.t("Uygulama"), sh.t("Sistem"), sh.t("Araçlar"), sh.t("Hava"), sh.t("Maç"), sh.t("Kotalar")]
 
     property var draft: null
     property int dragId: -1
@@ -54,7 +54,7 @@ Item {
                         font.family: "Inter"
                         anchors.centerIn: parent
                         text: modelData.l
-                        color: seg.value === modelData.k ? "white" : "#8e8e93"
+                        color: seg.value === modelData.k ? "white" : "#c4c4ca"
                         font.pixelSize: 12
                         font.weight: Font.Medium
                     }
@@ -128,7 +128,7 @@ Item {
                         anchors.centerIn: parent
                         source: tile.off ? sh.ic("isle-minus-symbolic") : sh.ic("isle-check-symbolic")
                         size: 9
-                        tint: tile.off ? "#aeaeb2" : "black"
+                        tint: tile.off ? "#c4c4ca" : "black"
                     }
                 }
                 // Sıra numarası (görünenler arasında)
@@ -138,9 +138,9 @@ Item {
                     anchors.top: parent.top
                     anchors.margins: 7
                     text: sh.tabOrder.indexOf(tile.index) + 1
-                    color: Qt.rgba(1, 1, 1, 0.35)
+                    color: Qt.rgba(1, 1, 1, 0.72)
                     font.family: "Inter"
-                    font.pixelSize: 10
+                    font.pixelSize: 11
                     font.weight: Font.DemiBold
                 }
 
@@ -234,7 +234,7 @@ Item {
         renderType: Text.CurveRendering
         font.family: "Inter"
         text: sh.t("Sürükleyerek sırala · dokunarak gizle ya da göster · üst çubukta da bir sekmeyi basılı tutup sürükleyebilirsin")
-        color: Qt.rgba(1, 1, 1, 0.45)
+        color: Qt.rgba(1, 1, 1, 0.72)
         font.pixelSize: 11
         wrapMode: Text.WordWrap
     }

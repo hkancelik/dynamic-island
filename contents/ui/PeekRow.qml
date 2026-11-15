@@ -90,7 +90,7 @@ RowLayout {
             visible: row.subtitle !== ""
             width: parent.width
             text: row.subtitle
-            color: Qt.rgba(1, 1, 1, 0.5)
+            color: Qt.rgba(1, 1, 1, 0.62)
             font.pixelSize: 12
             elide: Text.ElideRight
         }

@@ -49,7 +49,7 @@ Item {
                             font.family: "Inter"
                             anchors.centerIn: parent
                             text: modelData + (page.counts[index] > 0 ? "  " + page.counts[index] : "")
-                            color: page.sub === index ? "white" : "#8e8e93"
+                            color: page.sub === index ? "white" : "#c4c4ca"
                             font.pixelSize: 12
                             font.weight: Font.Medium
                         }

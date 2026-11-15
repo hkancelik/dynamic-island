@@ -212,7 +212,7 @@ Item {
                             selectByMouse: true
                             maximumLength: 60
                             placeholderText: sh.t("Başlık")
-                            placeholderTextColor: Qt.rgba(1, 1, 1, 0.4)
+                            placeholderTextColor: Qt.rgba(1, 1, 1, 0.62)
                             background: Rectangle { color: "transparent"; border.width: 0
                                 Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: sh.accent } }
                             onVisibleChanged: if (visible) {
@@ -233,7 +233,7 @@ Item {
                             font.family: "Inter"
                             width: parent.width
                             text: page.ago(row.modelData.ts) + " · " + page.previewOf(row.modelData)
-                            color: Qt.rgba(1, 1, 1, 0.5)
+                            color: Qt.rgba(1, 1, 1, 0.62)
                             font.pixelSize: 11
                             elide: Text.ElideRight
                         }
@@ -254,7 +254,7 @@ Item {
                         anchors.verticalCenter: parent.verticalCenter
                         width: 22; height: 22; iconSize: 10
                         icon: sh.ic("isle-close-symbolic")
-                        tint: Qt.rgba(1, 1, 1, 0.7)
+                        tint: Qt.rgba(1, 1, 1, 0.72)
                         onClicked: {
                             if (row.modelData.id === page.selId) { page.dirty = false; saveTimer.stop() }
                             sh.send("doc_del", row.modelData.id)
@@ -288,7 +288,7 @@ Item {
                     selectionColor: sh.accent
                     selectedTextColor: "black"
                     placeholderText: sh.t("Notunu yaz…")
-                    placeholderTextColor: Qt.rgba(1, 1, 1, 0.4)
+                    placeholderTextColor: Qt.rgba(1, 1, 1, 0.62)
                     wrapMode: TextEdit.Wrap
                     selectByMouse: true
                     leftPadding: 8; rightPadding: 8; topPadding: 6; bottomPadding: 6
@@ -320,7 +320,7 @@ Item {
                     font.family: "Inter"
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: sh.t("Not yok")
-                    color: Qt.rgba(1, 1, 1, 0.6)
+                    color: Qt.rgba(1, 1, 1, 0.72)
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
                 }
@@ -329,7 +329,7 @@ Item {
                     font.family: "Inter"
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: sh.t("Yeni not ile başla")
-                    color: Qt.rgba(1, 1, 1, 0.4)
+                    color: Qt.rgba(1, 1, 1, 0.62)
                     font.pixelSize: 11
                 }
             }

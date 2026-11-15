@@ -74,7 +74,7 @@ Item {
                         font.family: "Inter"
                         width: parent.width
                         text: sh.media.artist || sh.media.player || ""
-                        color: Qt.rgba(1, 1, 1, 0.55)
+                        color: Qt.rgba(1, 1, 1, 0.72)
                         font.pixelSize: 12
                         elide: Text.ElideRight
                     }
@@ -133,8 +133,8 @@ Item {
                 renderType: Text.CurveRendering
                 font.family: "Inter"
                 text: "LRCLIB · " + (lyr.match || "")
-                color: Qt.rgba(1, 1, 1, 0.3)
-                font.pixelSize: 10
+                color: Qt.rgba(1, 1, 1, 0.72)
+                font.pixelSize: 11
                 elide: Text.ElideRight
             }
 
@@ -300,14 +300,14 @@ Item {
                     source: parent.st[0] ? sh.ic(parent.st[0]) : ""
                     size: 26
                     tint: "white"
-                    opacity: 0.35
+                    opacity: 0.6
                 }
                 Text {
                     renderType: Text.CurveRendering
                     font.family: "Inter"
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: parent.st[1]
-                    color: Qt.rgba(1, 1, 1, 0.55)
+                    color: Qt.rgba(1, 1, 1, 0.72)
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
                 }
@@ -317,7 +317,7 @@ Item {
                     visible: parent.st[2] !== ""
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: parent.st[2]
-                    color: Qt.rgba(1, 1, 1, 0.4)
+                    color: Qt.rgba(1, 1, 1, 0.72)
                     font.pixelSize: 11
                 }
                 // Bulunamadı / hata: elle ara ("sanatçı şarkı"); sonuç bu şarkı için saklanır
@@ -343,7 +343,7 @@ Item {
                             visible: !manualInput.text && !manualInput.activeFocus
                             anchors.verticalCenter: parent.verticalCenter
                             text: sh.t("Elle ara: sanatçı şarkı")
-                            color: Qt.rgba(1, 1, 1, 0.4)
+                            color: Qt.rgba(1, 1, 1, 0.72)
                             font: manualInput.font
                         }
                     }

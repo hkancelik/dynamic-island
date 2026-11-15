@@ -166,8 +166,7 @@ Four materials in **Settings → Appearance**:
 - **Liquid Glass**: the island becomes one slab of glass. Controls are real lenses (a refraction shader based on
   Snell's law bends what is behind them), with frost, specular rim light and a Frosted / Balanced / Clear preset.
   Research and design rules: [docs/liquid-glass.md](docs/liquid-glass.md). The glass reacts to you: rim light
-  turns toward the cursor, a click sends a water ripple that bends what is behind it, your wallpaper is
-  refracted inside the slab, and the material condenses (frosted to clear) as the panel opens. It only redraws
+  turns toward the cursor, a click sends a water ripple that bends what is behind it, and the material condenses (frosted to clear) as the panel opens. It only redraws
   while something moves, so an open panel idles at a few percent CPU. The command palette is glass too.
 
 <p align="center"><img src="docs/screenshots/liquid-glass.png" alt="Music in the Liquid Glass material" width="640"></p>

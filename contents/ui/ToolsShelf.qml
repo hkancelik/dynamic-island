@@ -36,7 +36,7 @@ Item {
                 renderType: Text.CurveRendering
                 font.family: "Inter"
                 text: sh.shelf.length > 0 ? sh.t("%1 dosya").arg(sh.shelf.length) : sh.t("Dosya rafı")
-                color: "#8e8e93"
+                color: "#c4c4ca"
                 font.pixelSize: 11
                 font.weight: Font.Medium
             }
@@ -123,8 +123,8 @@ Item {
                     width: parent.width - 8
                     horizontalAlignment: Text.AlignHCenter
                     text: modelData.name
-                    color: "#aeaeb2"
-                    font.pixelSize: 10
+                    color: "#c4c4ca"
+                    font.pixelSize: 11
                     elide: Text.ElideMiddle
                 }
 
@@ -172,14 +172,14 @@ Item {
                 anchors.horizontalCenter: parent.horizontalCenter
                 source: "folder-download"
                 size: 34
-                tint: drop.containsDrag ? sh.accent : "#6c6c70"
+                tint: drop.containsDrag ? sh.accent : "#bdbdc3"
             }
             Text {
                 renderType: Text.CurveRendering
                 font.family: "Inter"
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: drop.containsDrag ? sh.t("Bırak") : sh.t("Dosyaları buraya sürükle")
-                color: drop.containsDrag ? "white" : "#8e8e93"
+                color: drop.containsDrag ? "white" : "#c4c4ca"
                 font.pixelSize: 13
                 font.weight: Font.Medium
             }
@@ -189,8 +189,8 @@ Item {
                 visible: !drop.containsDrag
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: sh.t("Sonra başka bir uygulamaya sürükleyip bırakabilirsin")
-                color: "#8e8e93"
-                font.pixelSize: 10
+                color: "#c4c4ca"
+                font.pixelSize: 11
             }
         }
     }

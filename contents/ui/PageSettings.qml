@@ -56,7 +56,7 @@ Item {
                 font.family: "Inter"
                 width: parent.width
                 text: r.hint
-                color: Qt.rgba(1, 1, 1, 0.62)
+                color: Qt.rgba(1, 1, 1, 0.78)
                 font.pixelSize: 11
                 elide: Text.ElideRight
             }
@@ -106,7 +106,7 @@ Item {
                         font.family: "Inter"
                         anchors.centerIn: parent
                         text: modelData
-                        color: page.section === index ? "white" : "#8e8e93"
+                        color: page.section === index ? "white" : "#c4c4ca"
                         font.pixelSize: 12
                         font.weight: Font.Medium
                     }
@@ -232,6 +232,12 @@ Item {
                 onToggled: page.set("football_enabled", !on)
             }
             Row2 {
+                title: sh.t("Yapay zekâ kotaları")
+                hint: sh.t("Claude Code ve Antigravity kullanım hakları")
+                on: page.st.quotas_enabled !== false
+                onToggled: page.set("quotas_enabled", !on)
+            }
+            Row2 {
                 title: sh.t("Telefon (KDE Connect)")
                 hint: sh.t("Pil, gelen arama, telefonu çaldır")
                 on: page.st.phone
@@ -323,7 +329,7 @@ Item {
                         width: parent.width
                         text: page.st.accounts.length > 0 ? page.st.accounts.join(", ")
                               : page.st.calendars > 0 ? sh.t("%1 iCal adresi").arg(page.st.calendars) : sh.t("Bağlı değil")
-                        color: Qt.rgba(1, 1, 1, 0.62)
+                        color: Qt.rgba(1, 1, 1, 0.78)
                         font.pixelSize: 11
                         elide: Text.ElideRight
                     }

@@ -15,7 +15,20 @@ Item {
     property real glow: 0             // 0..1 kapak ışığının görünürlüğü
     property real bass: 0             // 0..1 alt ışığın gücü
     property bool vivid: false        // Ambiyans: kapağın renkleri canlı, ışıklar vurgu renginde
+    property real artLuma: 0          // kapağın ortalama göreli parlaklığı (AccentExtractor.luma)
     readonly property bool hasArt: String(art) !== ""
+
+    // Okunabilirlik perdesi: parlak kapakta yazının (0.72 beyaz ikincil metin dahil) 4.5:1 kontrastta
+    // kalması için gereken asgari koyulaşma. Zemin parlaklığı L için gereken perde ≈ √L − 0.15;
+    // canlı modda doygunluk artışı için biraz pay bırakılır. Koyu kapaklarda 0'dır, görünüm değişmez.
+    function lum(c) {
+        function lin(v) { return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }
+        return 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b)
+    }
+    readonly property real bgLuma: hasArt ? artLuma : vivid ? lum(accent) * 0.3 : 0
+    readonly property real shade: Math.max(0, Math.min(0.72, Math.sqrt(bgLuma) - (vivid ? 0.1 : 0.15)))
+    property real shadeA: shade
+    Behavior on shadeA { NumberAnimation { duration: 500; easing.type: Easing.OutCubic } }
 
     // Maske: adanın biçimi
     Rectangle {
@@ -69,8 +82,8 @@ Item {
         Rectangle {
             anchors.fill: parent
             gradient: Gradient {
-                GradientStop { position: 0; color: Qt.rgba(0, 0, 0, amb.vivid ? 0.18 : 0.45) }
-                GradientStop { position: 0.6; color: Qt.rgba(0, 0, 0, amb.vivid ? 0.50 : 0.72) }
+                GradientStop { position: 0; color: Qt.rgba(0, 0, 0, Math.max(amb.shadeA, amb.vivid ? 0.18 : 0.45)) }
+                GradientStop { position: 0.6; color: Qt.rgba(0, 0, 0, Math.max(amb.shadeA, amb.vivid ? 0.50 : 0.72)) }
                 GradientStop { position: 1; color: Qt.rgba(0, 0, 0, amb.vivid ? 0.78 : 0.88) }
             }
         }

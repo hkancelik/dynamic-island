@@ -31,7 +31,9 @@ Window {
     LayerShell.Window.margins.left: position === "left" && !capture ? edgeGap : 0
     LayerShell.Window.margins.right: position === "right" && !capture ? edgeGap : 0
     LayerShell.Window.wantsToBeOnActiveScreen: false
-    LayerShell.Window.scope: "dynamic-island"
+    // KWin, layer-shell penceresinin türünü scope değerinden belirler: "dock" olunca
+    // pencereyi sistem paneli (NET::Dock) sayar ve "Masaüstüne Bak" sırasında gizlemez.
+    LayerShell.Window.scope: "dock"
     LayerShell.Window.exclusionZone: -1
     // Klavye yalnızca panel açıkken (not yazmak için) ve tıklayınca odak alır
     // Komut paleti açıkken klavye hemen adaya gelsin (yazmaya başlamak için tıklamak gerekmesin)
@@ -109,8 +111,8 @@ Window {
     property var docNew: ({ seq: 0, id: 0 })
     property var weather: ({ ok: false })
     property var football: ({ ok: false })
-    property string wallpaper: ""
     property var footballSearch: ({ q: "", items: [], seq: 0 })
+    property var quotas: ({ ok: false })
     property var phone: ({ present: false, devices: [] })
     property var rec: ({ state: "idle", since: 0, error: "", last: "" })
     // Odak sayacı (arka uçta tutulur): phase idle|work|break, running, end (ms), left (ms)
@@ -122,7 +124,7 @@ Window {
     property var priv: ({ camera: [], mic: [], screen: [] })
     // Ayarlar sayfasının gösterdiği değerler (arka uç config.json'dan yayınlar)
     property var settings: ({ suppress_plasma_popups: true, hide_in_fullscreen: true, clipboard_history: true,
-                              lyrics: true, meeting_alerts: true, privacy_dots: true, weather_enabled: true, football_enabled: true, phone: true,
+                              lyrics: true, meeting_alerts: true, privacy_dots: true, weather_enabled: true, football_enabled: true, quotas_enabled: true, phone: true,
                               spectrum: true, otp_capture: true, sounds: false, screenshot_preview: true, split_island: true,
                               claudeHooks: false,
                               accounts: [], calendars: 0, shortcuts: {}, language: "auto",
@@ -156,7 +158,6 @@ Window {
     Behavior on glassMat { NumberAnimation { duration: root.glassBody ? 640 : 240; easing.type: Easing.InOutCubic } }
     onGlassMatChanged: glassPoke()
     onAccentChanged: glassPoke()
-    onWallpaperChanged: glassPoke()
     // Müzik ışıklarının rengi: canlı modda vurgu rengi, sade modda beyaz
     readonly property color glowColor: vivid ? accent : "white"
     // Bas düzeyi (0..1): alt ışık ve kenar ışığı müziğe göre nefes alır
@@ -166,10 +167,10 @@ Window {
         return Math.min(1, (l[1] + l[2] + l[3] + l[4]) / 400)
     }
 
-    // Sekmeler: sayfa numarası sabit (0 Müzik … 7 Araçlar, 8 Ayarlar), görünen sıra ve gizlilik ayardan.
-    readonly property var tabKeys: ["music", "notifications", "focus", "calendar", "controls", "apps", "system", "tools", "weather", "football"]
-    // Ayarlar → Sekmeler → Varsayılan: Hava, Sistem'in yanında
-    readonly property var defaultTabIds: [0, 1, 2, 3, 4, 5, 6, 8, 7]
+    // Sekmeler: sayfa numarası sabit (0 Müzik … 7 Araçlar, 10 Kotalar, 11 Ayarlar), görünen sıra ve gizlilik ayardan.
+    readonly property var tabKeys: ["music", "notifications", "focus", "calendar", "controls", "apps", "system", "tools", "weather", "football", "quotas"]
+    // Ayarlar → Sekmeler → Varsayılan: Hava, Maç ve Kotalar, Sistem'in yanında
+    readonly property var defaultTabIds: [0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 7]
     // Sürükleyip bırakınca arka uçtan yanıt gelene kadar yeni sıra hemen görünsün
     property var pendingTabs: null
     onSettingsChanged: pendingTabs = null
@@ -221,7 +222,7 @@ Window {
     // Panel açılırken gösterilecek sekme: ayara göre ilk sekme ya da son açılan (gizlendiyse ilk)
     function openingTab() {
         if (layout.open === "first") return tabOrder[0]
-        return tab === 10 || tabOrder.indexOf(tab) >= 0 ? tab : tabOrder[0]
+        return tab === 11 || tabOrder.indexOf(tab) >= 0 ? tab : tabOrder[0]
     }
     // Claude Code: bekleyen izin istekleri (en eskisi önce) ve son "bitti" haberi
     property var agents: ({ asks: [], done: { seq: 0 } })
@@ -463,7 +464,7 @@ Window {
     // Ayarlar çok satır içerir: o sekmede panel daha yüksek
     // Maç sekmesi bölümüne göre uzar: kadro sahası ve fikstür satırları sıkışmasın
     property int footballSection: 0
-    readonly property int panelH: tab === 10 ? 372 : tab === 8 ? 244 : tab === 9 ? [224, football.lineup ? 268 : 224, 286, 286][footballSection] || 224 : 224
+    readonly property int panelH: tab === 11 ? 372 : tab === 8 ? 244 : tab === 9 ? [224, football.lineup ? 268 : 224, 286, 286][footballSection] || 224 : 224
 
     readonly property int islandW: {
         switch (mode) {
@@ -860,8 +861,8 @@ Window {
         if (s.rec !== undefined) rec = s.rec
         if (s.weather !== undefined) weather = s.weather
         if (s.football !== undefined) football = s.football
-        if (s.wallpaper !== undefined) wallpaper = s.wallpaper
         if (s.footballSearch !== undefined) footballSearch = s.footballSearch
+        if (s.quotas !== undefined) quotas = s.quotas
         if (s.phone !== undefined) phone = s.phone
         if (s.focus !== undefined) { pomo = s.focus; focusNow = Date.now() }
         if (s.lyrics !== undefined) lyr = s.lyrics
@@ -919,10 +920,10 @@ Window {
             else paletteOpen = !paletteOpen
         }
         if (s.tabReq !== undefined && s.tabReq.seq !== o.tabReq.seq) {
-            tab = Math.max(0, Math.min(10, s.tabReq.tab))
+            tab = Math.max(0, Math.min(11, s.tabReq.tab))
             if (s.tabReq.lyrics !== undefined) lyricsOn = s.tabReq.lyrics
             if (s.tabReq.sub !== undefined) {
-                if (tab === 10) settingsSub = Math.max(0, Math.min(4, s.tabReq.sub))
+                if (tab === 11) settingsSub = Math.max(0, Math.min(4, s.tabReq.sub))
                 else if (tab === 9) footballSection = Math.max(0, Math.min(3, s.tabReq.sub))
                 else toolsSub = Math.max(0, Math.min(3, s.tabReq.sub))
             }
@@ -967,6 +968,7 @@ Window {
         if (s.alert !== undefined && (o.alert === undefined || s.alert.seq !== o.alert.seq)
             && flashKind !== "notif" && flashKind !== "event")
             flash("alert", s.alert.kind === "call" ? 9000
+                  : s.alert.kind === "quota" ? 5500
                   : s.alert.kind === "net" && !s.alert.connected ? 4000 : 2200)
 
         // Odak sayacı: aşama değişti
@@ -1014,7 +1016,7 @@ Window {
         if (panelOpen && tab === 1) markSeen()
         if (!panelOpen) { panelAutoClose.stop(); deviceMenu = false }
     }
-    onTabChanged: { glassPoke(); deviceMenu = false; if (panelOpen && tab === 1) markSeen(); flyKick() }
+    onTabChanged: { glassPoke(); deviceMenu = false; if (panelOpen && tab === 1) markSeen(); if (panelOpen && tab === 10) send("quotas_refresh"); flyKick() }
     onUiChanged: if (ui.hidden) { panelOpen = false; hovered = false }
 
     // ------------------------------------------------------------------
@@ -1252,16 +1254,6 @@ Window {
                 color: "#0c0c10"
                 visible: glassSlab.visible
             }
-            Image {   // masaüstü duvar kağıdı: ada ekranın üst ortasında, arkasındaki bölge camda kırılır
-                visible: glassSlab.visible && root.wallpaper !== ""
-                source: root.wallpaper
-                asynchronous: true
-                sourceSize: Qt.size(480, 270)
-                fillMode: Image.PreserveAspectCrop
-                width: Screen.width; height: Screen.height
-                x: (island.width - Screen.width) / 2; y: 0
-                opacity: 0.55
-            }
             Rectangle {
                 anchors.fill: parent
                 visible: glassSlab.visible
@@ -1276,6 +1268,7 @@ Window {
             visible: root.ambient
             art: root.hasMedia ? (root.media.artUrl || "") : ""
             accent: root.accent
+            artLuma: accentExtractor.luma
             radius: outline.r
             vivid: root.vivid
             glow: !root.ambient ? 0
@@ -1712,7 +1705,7 @@ Window {
                                 visible: text !== ""
                                 width: parent.width
                                 text: actRow.a.subtitle
-                                color: Qt.rgba(1, 1, 1, 0.5)
+                                color: Qt.rgba(1, 1, 1, 0.62)
                                 font.pixelSize: 12
                                 elide: Text.ElideRight
                             }
@@ -1819,7 +1812,7 @@ Window {
                     font.family: "Inter"
                     width: parent.width
                     text: (root.shotInfo.w > 0 ? root.shotInfo.w + " × " + root.shotInfo.h + " · " : "") + (root.shotInfo.name || "")
-                    color: Qt.rgba(1, 1, 1, 0.5)
+                    color: Qt.rgba(1, 1, 1, 0.62)
                     font.pixelSize: 11
                     elide: Text.ElideMiddle
                 }
@@ -1904,7 +1897,7 @@ Window {
                     font.family: "Inter"
                     width: parent.width
                     text: root.media.artist || root.media.player || ""
-                    color: Qt.rgba(1, 1, 1, 0.5)
+                    color: Qt.rgba(1, 1, 1, 0.62)
                     font.pixelSize: 12
                     elide: Text.ElideRight
                 }
@@ -2103,7 +2096,7 @@ Window {
                         font.family: "Inter"
                         width: parent.width
                         text: "Claude Code · " + (askView.a.tool || "")
-                        color: Qt.rgba(1, 1, 1, 0.5)
+                        color: Qt.rgba(1, 1, 1, 0.62)
                         font.pixelSize: 12
                         elide: Text.ElideRight
                     }
@@ -2190,24 +2183,34 @@ Window {
                 anchors.rightMargin: 18
                 icon: alertView.a.kind === "caps" ? root.ic("isle-capslock-symbolic")
                     : alertView.a.kind === "call" ? root.ic("isle-phone-symbolic")
+                    : alertView.a.kind === "quota" ? root.ic("isle-sparkle-symbolic")
                     : alertView.a.kind === "bt" ? (alertView.headset ? root.ic("isle-headphones-symbolic") : root.ic("isle-bluetooth-symbolic"))
                     : alertView.a.connected ? root.ic("isle-wifi-symbolic") : root.ic("isle-wifi-off-symbolic")
                 badgeColor: alertView.a.kind === "caps" ? Qt.rgba(1, 1, 1, 0.17)
                           : alertView.a.kind === "call" ? "#30d158"
+                          : alertView.a.kind === "quota" ? (alertView.a.provider === "claude" ? "#2a1c16" : "#181b22")
                           : alertView.a.kind === "bt" ? (alertView.a.connected ? "#0a84ff" : Qt.rgba(1, 1, 1, 0.17))
                           : alertView.a.connected ? "#0a84ff" : "#ff453a"
-                level: alertView.a.kind === "bt" && alertView.a.connected && alertView.a.battery >= 0 ? alertView.a.battery / 100 : -1
-                levelColor: alertView.a.battery >= 0 && alertView.a.battery <= 20 ? "#ff453a" : "#30d158"
+                iconTint: alertView.a.kind === "quota" ? (alertView.a.provider === "claude" ? "#D97757" : "#4285f4") : "white"
+                level: alertView.a.kind === "quota" ? (alertView.a.pct || 0) / 100
+                     : alertView.a.kind === "bt" && alertView.a.connected && alertView.a.battery >= 0 ? alertView.a.battery / 100 : -1
+                levelColor: alertView.a.kind === "quota" ? ((alertView.a.pct || 0) >= 90 ? "#ff453a" : "#ff9f0a")
+                          : alertView.a.battery >= 0 && alertView.a.battery <= 20 ? "#ff453a" : "#30d158"
                 title: alertView.a.kind === "caps" ? "Caps Lock"
                      : alertView.a.kind === "call" ? alertView.a.name
+                     : alertView.a.kind === "quota" ? (alertView.a.provider === "claude" ? "Claude Code" : "Antigravity")
                      : alertView.a.kind === "bt" ? (alertView.a.name || "Bluetooth")
                      : alertView.a.connected ? root.t("Bağlandı") : root.t("İnternet bağlantısı kesildi")
                 subtitle: alertView.a.kind === "call" ? (alertView.a.number || root.t("Telefon çalıyor"))
+                        : alertView.a.kind === "quota" ? (alertView.a.window === "weekly" ? root.t("Haftalık kota dolmak üzere") : root.t("5 saatlik dönem kotası azalıyor"))
                         : alertView.a.kind === "bt" ? (alertView.a.connected ? root.t("Bağlandı") : root.t("Bağlantı kesildi"))
                         : alertView.a.kind === "net" ? (alertView.a.connected ? (alertView.a.wired ? root.t("Kablolu ağ") : (alertView.a.ssid || "Wi-Fi"))
                                                                               : root.t("Ağ yok"))
                         : ""
-                value: alertView.a.kind === "bt" && alertView.a.connected && alertView.a.battery >= 0 ? root.pct(alertView.a.battery) : ""
+                value: alertView.a.kind === "quota" ? root.pct(alertView.a.pct || 0)
+                     : alertView.a.kind === "bt" && alertView.a.connected && alertView.a.battery >= 0 ? root.pct(alertView.a.battery) : ""
+                valueColor: alertView.a.kind === "quota" && (alertView.a.pct || 0) >= 90 ? "#ff453a"
+                          : alertView.a.kind === "quota" ? "#ff9f0a" : "white"
 
                 // Caps Lock durumu: renkli hap
                 Rectangle {
@@ -2220,7 +2223,7 @@ Window {
                         font.family: "Inter"
                         anchors.centerIn: parent
                         text: alertView.a.on ? root.t("Açık") : root.t("Kapalı")
-                        color: alertView.a.on ? "#30d158" : Qt.rgba(1, 1, 1, 0.6)
+                        color: alertView.a.on ? "#30d158" : Qt.rgba(1, 1, 1, 0.72)
                         font.pixelSize: 12
                         font.weight: Font.DemiBold
                     }
@@ -2322,10 +2325,10 @@ Window {
                         Layout.preferredHeight: 28
                         icon: root.ic("isle-settings")
                         iconSize: 15
-                        tint: root.tab === 10 ? "white" : Qt.rgba(1, 1, 1, 0.6)
-                        filled: root.tab === 10
+                        tint: root.tab === 11 ? "white" : Qt.rgba(1, 1, 1, 0.72)
+                        filled: root.tab === 11
                         fillColor: Qt.rgba(1, 1, 1, 0.12)
-                        onClicked: root.tab = root.tab === 10 ? root.tabOrder[0] : 10
+                        onClicked: root.tab = root.tab === 11 ? root.tabOrder[0] : 11
                     }
                     CtlButton {
                         Layout.preferredWidth: 28
@@ -2333,7 +2336,7 @@ Window {
                         // Açık göz: ada hep görünür. Kapalı göz: gizli mod (üst kenara çekilir).
                         icon: root.ui.hidden ? "view-hidden" : "view-visible"
                         iconSize: 15
-                        tint: root.ui.hidden ? "#636366" : "#aeaeb2"
+                        tint: root.ui.hidden ? "#bdbdc3" : "#e5e5ea"
                         onClicked: root.send("toggle_hide")
                     }
                     CtlButton {
@@ -2341,7 +2344,7 @@ Window {
                         Layout.preferredHeight: 28
                         icon: "go-up"
                         iconSize: 15
-                        tint: "#8e8e93"
+                        tint: "#c4c4ca"
                         onClicked: root.panelOpen = false
                     }
                 }
@@ -2427,6 +2430,13 @@ Window {
                     PageFade {
                         anchors.fill: parent
                         index: 10
+                        current: root.tab
+                        order: root.tabOrder
+                        PageQuotas { anchors.fill: parent; sh: root }
+                    }
+                    PageFade {
+                        anchors.fill: parent
+                        index: 11
                         current: root.tab
                         order: root.tabOrder
                         PageSettings { anchors.fill: parent; sh: root }
