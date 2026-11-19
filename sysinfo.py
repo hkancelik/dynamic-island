@@ -29,6 +29,22 @@ def _num(path, default=0.0):
 
 
 # -- Pil -----------------------------------------------------------------------
+# charge_control_end_threshold, Dell'de (dell_laptop) her okumada SMBIOS/WMI → SMM
+# çağrısı yapar: tüm çekirdekler anlık durur ve çekirdek order:4 bellek ayırmaya çalışır
+# (parçalanmada başarısız olup kswapd'yi tetikler). Değer nadiren değişir; seyrek oku.
+_LIMIT_TTL = 1800
+_limit_cache = {"path": None, "value": 0, "at": -_LIMIT_TTL}
+
+
+def _charge_limit(b):
+    c = _limit_cache
+    now = time.monotonic()
+    if c["path"] != b or now - c["at"] >= _LIMIT_TTL:
+        c["path"], c["at"] = b, now
+        c["value"] = int(_num(f"{b}/charge_control_end_threshold", 0))
+    return c["value"]
+
+
 def battery_info():
     bats = sorted(glob.glob(f"{POWER}/BAT*"))
     if not bats:
@@ -65,7 +81,7 @@ def battery_info():
         "time": (seconds // 60) * 60 if seconds >= 0 else -1,   # dakikaya yuvarla (gereksiz güncelleme olmasın)
         "rate": round(rate_w, 1),
         "health": int(full / design * 100) if design else 0,
-        "limit": int(_num(f"{b}/charge_control_end_threshold", 0)),
+        "limit": _charge_limit(b),
         "cycles": int(_num(f"{b}/cycle_count", 0)),
     }
 
