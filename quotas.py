@@ -316,20 +316,9 @@ class Quotas:
         if out["ok"]:
             _save_cache(out)
         self._publish(out)
-        self._check_alerts(claude, agy)
 
     def _loop(self):
-        # İlk okumada açılış bildirimleriyle çakışmasın diye uyarıları sessiz kaydet
-        first = True
-        orig_alert = self._on_alert
         while True:
-            if first:
-                self._on_alert = lambda d: None
-            try:
-                self._step()
-            finally:
-                if first:
-                    self._on_alert = orig_alert
-                    first = False
+            self._step()
             self._wake.wait(REFRESH)
             self._wake.clear()

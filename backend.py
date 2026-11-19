@@ -1130,8 +1130,7 @@ def main():
         on_football)
     quotas = quotas_mod.Quotas(
         lambda v: state.update("quotas", v),
-        lambda: {**cfg.get("quotas", {}), "enabled": cfg.get("quotas_enabled", True)},
-        emit_alert)
+        lambda: {**cfg.get("quotas", {}), "enabled": cfg.get("quotas_enabled", True)})
     if cfg.get("phone", True):
         set_phone(True)
     Alerts(emit_alert)
