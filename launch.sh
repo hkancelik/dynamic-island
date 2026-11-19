@@ -25,8 +25,9 @@ done
 
 # Ana ekran (KDE'de en yüksek öncelikli çıkış); bulunamazsa Qt'nin birincil ekranı kullanılır.
 # Ekran takılıp çıkarılınca arayüz 3 koduyla çıkar; ana ekran yeniden bulunup arayüz yeniden başlatılır.
-# Ekran değişiminde arayüz çökerse de (SIGSEGV/SIGABRT vb.) yeniden başlatılır; yalnızca temiz çıkış (0)
-# ve SIGTERM/SIGINT (stop.sh, oturum kapanışı) döngüyü bitirir.
+# Ekran değişiminde arayüz çökerse de (SIGSEGV/SIGABRT vb.) yeniden başlatılır. Uykudan uyanınca ya da
+# ekran kapanıp açılınca KWin layer-shell penceresini kapatır ve Qt "son pencere kapandı" diye 0 ile çıkar;
+# bu yüzden 0 da yeniden başlatır. Yalnızca SIGTERM/SIGINT (stop.sh, oturum kapanışı) döngüyü bitirir.
 while true; do
     PRIMARY="$(kscreen-doctor -j 2>/dev/null | python3 -c "
 import json,sys
@@ -35,7 +36,7 @@ print(min(o,key=lambda x:x['priority'])['name'])" 2>/dev/null)"
 
     qml6 "$DIR/contents/ui/main.qml" -- "$PRIMARY" "$TOKEN_FILE"
     case $? in
-        0|130|143) break ;;
+        130|143) break ;;
         *) sleep 1 ;;
     esac
 done
