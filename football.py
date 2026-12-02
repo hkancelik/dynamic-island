@@ -30,7 +30,7 @@ DEFAULT_TEAM = {"id": "364", "name": "Liverpool", "league": "eng.1"}
 
 SCHEDULE_EVERY = 30 * 60          # fikstür 30 dakikada bir
 LINEUP_WINDOW = 3 * 3600          # maçtan bu kadar önce kadro aranır
-LINE_ORDER = {"G": 0, "D": 1, "M": 2, "F": 3}
+LINE_ORDER = {"G": 0, "D": 1, "DM": 2, "M": 3, "AM": 4, "SF": 5, "F": 6}
 
 
 def _get(url, timeout=8):
@@ -95,26 +95,33 @@ def parse_schedule(d, team_id, league):
 
 
 def _line_of(abbr):
+    """Pozisyonun sahadaki hattı: kaleci → savunma → ön libero → orta saha → ofansif orta saha → destek forvet → santrafor."""
     a = (abbr or "").upper()
     if a in ("G", "GK"):
         return "G"
-    if a.startswith(("CD", "LB", "RB", "SW", "WB", "LWB", "RWB", "D")):
+    if a in ("SW", "DM", "CDM", "LDM", "RDM") or a.startswith(("DM-", "CDM-")):
+        return "DM"
+    if a.startswith(("CD", "CB", "LCB", "RCB", "LB", "RB", "WB", "LWB", "RWB", "D")):
         return "D"
-    if a.startswith(("CM", "DM", "AM", "LM", "RM", "M", "CAM", "CDM")):
+    if a.startswith(("AM", "CAM", "LAM", "RAM")):
+        return "AM"
+    if a.startswith(("CM", "LCM", "RCM", "LM", "RM", "M")):
         return "M"
+    if a in ("RCF", "SS", "LF", "RF", "LW", "RW") or a.startswith("CF"):
+        return "SF"
     return "F"
 
 
 def _side_rank(abbr):
     """Soldan sağa sıra: kanat/bek -2 / +2, -L / -R son ekli ya da L/R ile başlayan -1 / +1, orta 0."""
     a = (abbr or "").upper()
-    if a in ("LB", "LWB", "LM", "LW"):
+    if a in ("LB", "LWB", "LM", "LW", "DL"):
         return -2
-    if a in ("RB", "RWB", "RM", "RW"):
+    if a in ("RB", "RWB", "RM", "RW", "DR"):
         return 2
-    if a.endswith("-L") or a in ("LF", "LCM", "LDM", "LAM"):
+    if a.endswith("-L") or a in ("LF", "LCB", "LCM", "LDM", "LAM"):
         return -1
-    if a.endswith("-R") or a in ("RF", "RCM", "RDM", "RAM"):
+    if a.endswith("-R") or a in ("RF", "RCB", "RCM", "RDM", "RAM"):
         return 1
     return 0
 
@@ -132,8 +139,9 @@ def layout_rows(starters, formation):
     if sum(counts) != len(field) or not counts:
         by = {}
         for p in field:
-            by.setdefault(_line_of(p["pos"]), []).append(p)
-        counts = [len(by[k]) for k in ("D", "M", "F") if k in by]
+            k = _line_of(p["pos"])
+            by.setdefault("F" if k == "SF" else k, []).append(p)
+        counts = [len(by[k]) for k in ("D", "DM", "M", "AM", "F") if k in by]
     rows, i = ([gk] if gk else []), 0
     for n in counts:
         row = sorted(field[i:i + n], key=lambda p: _side_rank(p["pos"]))

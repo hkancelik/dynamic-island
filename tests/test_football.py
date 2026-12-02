@@ -57,6 +57,12 @@ class SummaryTest(unittest.TestCase):
         self.assertEqual(defence[0]["pos"], "LB")
         self.assertEqual(defence[-1]["pos"], "RB")
 
+    def test_4231_separates_holding_and_attacking_midfielders(self):
+        rows = self.lineup["away"]["rows"]
+        self.assertEqual([p["pos"] for p in rows[2]], ["LM", "RM"])
+        self.assertEqual([p["pos"] for p in rows[3]], ["AM-L", "AM", "AM-R"])
+        self.assertEqual([p["pos"] for p in rows[4]], ["F"])
+
     def test_no_lineup_before_it_is_published(self):
         d = load("espn_summary_post.json")
         for r in d["rosters"]:
@@ -107,11 +113,54 @@ class SearchTest(unittest.TestCase):
 
 
 class LayoutTest(unittest.TestCase):
+    def _rows(self, positions, formation):
+        starters = [{"n": str(i), "name": "P%d" % i, "pos": p} for i, p in enumerate(positions)]
+        return [[p["pos"] for p in row] for row in football.layout_rows(starters, formation)]
+
     def test_falls_back_to_positions_when_formation_is_odd(self):
-        starters = [{"n": str(i), "name": "P%d" % i, "pos": p} for i, p in enumerate(
-            ["G", "LB", "CD-L", "CD-R", "RB", "CM-L", "CM-R", "LM", "RM", "F", "F"])]
-        rows = football.layout_rows(starters, "")
+        rows = self._rows(["G", "LB", "CD-L", "CD-R", "RB", "CM-L", "CM-R", "LM", "RM", "F", "F"], "")
         self.assertEqual([len(r) for r in rows], [1, 4, 4, 2])
+
+    def test_4231_midfield_and_attack_order(self):
+        rows = self._rows(["G", "CD-L", "CD-R", "LB", "RB", "AM", "LM", "RM", "F", "AM-L", "AM-R"], "4-2-3-1")
+        self.assertEqual(rows, [["G"], ["LB", "CD-L", "CD-R", "RB"], ["LM", "RM"], ["AM-L", "AM", "AM-R"], ["F"]])
+
+    def test_4141_keeps_dm_behind_midfield_four(self):
+        rows = self._rows(["G", "CD-L", "CD-R", "DM", "LB", "RB", "CM-L", "CM-R", "LM", "RM", "F"], "4-1-4-1")
+        self.assertEqual(rows, [["G"], ["LB", "CD-L", "CD-R", "RB"], ["DM"], ["LM", "CM-L", "CM-R", "RM"], ["F"]])
+
+    def test_3142_places_sweeper_anchor_between_defence_and_midfield(self):
+        rows = self._rows(["G", "CD", "CD-L", "CD-R", "SW", "CM-L", "CM-R", "LM", "RM", "CF-L", "CF-R"], "3-1-4-2")
+        self.assertEqual(rows, [["G"], ["CD-L", "CD", "CD-R"], ["SW"], ["LM", "CM-L", "CM-R", "RM"], ["CF-L", "CF-R"]])
+
+    def test_3421_and_343_distinguish_support_forwards_from_striker(self):
+        pos = ["G", "CD", "CD-L", "CD-R", "CM-L", "CM-R", "LM", "RM", "F", "CF-L", "CF-R"]
+        self.assertEqual(
+            self._rows(pos, "3-4-2-1"),
+            [["G"], ["CD-L", "CD", "CD-R"], ["LM", "CM-L", "CM-R", "RM"], ["CF-L", "CF-R"], ["F"]],
+        )
+        self.assertEqual(
+            self._rows(pos, "3-4-3"),
+            [["G"], ["CD-L", "CD", "CD-R"], ["LM", "CM-L", "CM-R", "RM"], ["CF-L", "F", "CF-R"]],
+        )
+
+    def test_3412_and_4411_and_3511_deep_forward_lines(self):
+        self.assertEqual(
+            self._rows(["G", "CD", "CD-L", "CD-R", "CM-L", "CM-R", "AM", "LM", "RM", "CF-L", "CF-R"], "3-4-1-2"),
+            [["G"], ["CD-L", "CD", "CD-R"], ["LM", "CM-L", "CM-R", "RM"], ["AM"], ["CF-L", "CF-R"]],
+        )
+        self.assertEqual(
+            self._rows(["G", "CD-L", "CD-R", "LB", "RB", "CM-L", "CM-R", "LM", "RM", "F", "RCF"], "4-4-1-1"),
+            [["G"], ["LB", "CD-L", "CD-R", "RB"], ["LM", "CM-L", "CM-R", "RM"], ["RCF"], ["F"]],
+        )
+        self.assertEqual(
+            self._rows(["G", "CD", "CD-L", "CD-R", "CM-L", "CM-R", "AM", "LM", "RM", "F", "RCF"], "3-5-1-1"),
+            [["G"], ["CD-L", "CD", "CD-R"], ["LM", "CM-L", "AM", "CM-R", "RM"], ["RCF"], ["F"]],
+        )
+
+    def test_433_front_three_left_to_right(self):
+        rows = self._rows(["G", "CD-L", "CD-R", "LB", "RB", "CM", "LM", "RM", "F", "LF", "RF"], "4-3-3")
+        self.assertEqual(rows, [["G"], ["LB", "CD-L", "CD-R", "RB"], ["LM", "CM", "RM"], ["LF", "F", "RF"]])
 
 
 class EventTest(unittest.TestCase):
