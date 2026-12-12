@@ -226,7 +226,8 @@ def volume_watcher():
                 preexec_fn=_die_with_parent,
             )
             for line in p.stdout:
-                if "sink" in line and "server" not in line:
+                # card: monitör takılıp çıkarılınca port kullanılabilirliği değişir
+                if ("sink" in line or "on card" in line) and "server" not in line:
                     _vol_dirty.set()
         except Exception:
             pass
